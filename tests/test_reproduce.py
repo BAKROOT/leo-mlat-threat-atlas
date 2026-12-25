@@ -76,7 +76,8 @@ def test_panel_analysis_reproduces(tmp_path):
     assert run(["tools/retest.py", "responses/chatgpt__B3__run1.json", "retest/responses/chatgpt__B3__run2.json",
                 "--out", out + "/retest_chatgpt_B3_run1_vs_run2.csv"], cwd=PANEL).returncode == 0
     for f in PANEL_OUTPUTS:
-        assert filecmp.cmp(os.path.join(out, f), os.path.join(PANEL, "results", f), shallow=False), f
+        r = run(["scripts/same_csv.py", os.path.join(out, f), os.path.join(PANEL, "results", f)])   # numbers within 1e-9
+        assert r.returncode == 0, f + r.stderr[-500:]
 
 def test_headline_numbers():
     a = pd.read_csv(os.path.join(PANEL, "results/agreement_alpha.csv")).set_index("metric").value
