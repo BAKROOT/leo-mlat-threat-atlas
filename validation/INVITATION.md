@@ -20,5 +20,5 @@ procedures.
 If you are able to take part, please reply by <date>.
 
 With thanks and kind regards,
-Bilal Ahmad Kamal, Naghmeh Ivaki, Henrique Madeira
+Bilal Ahmad Kamal, Tiago Cruz, Naghmeh Ivaki
 CISUC, Department of Informatics Engineering, University of Coimbra
