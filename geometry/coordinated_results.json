@@ -1,0 +1,47 @@
+{
+ "samples": 12960,
+ "n_median": 7.0,
+ "n_min": 3,
+ "A_single_clock_m": {
+  "median": 12.018963832506936,
+  "p99": 22.611961107580782,
+  "max": 23.79809155034973
+ },
+ "A_all_clocks_m": {
+  "median": 44.26009732820494,
+  "p99": 52.943461269560316,
+  "max": 59.78630569674126
+ },
+ "B_zero_residual_bias_needed_m": {
+  "min": 195.2008472670469,
+  "p1": 213.69089305176468,
+  "median": 286.40335534248663
+ },
+ "C_altitude_displacement_per_100m": {
+  "median": 8.96628527313758,
+  "p99": 29.707234170466105,
+  "max": 33.31269874959624
+ },
+ "C_flagged_share_dh300_sigma30": 0.5928221705329253,
+ "D_keep6": {
+  "samples": 802,
+  "share_single_ge_req": 0.03740648379052369,
+  "share_all_ge_req": 0.3167082294264339
+ },
+ "D_keep4": {
+  "samples": 1194,
+  "share_single_ge_req": 0.3249581239530988,
+  "share_all_ge_req": 0.40871021775544386
+ },
+ "D_keep3": {
+  "samples": 1200,
+  "share_single_ge_req": 0.5358333333333334,
+  "share_all_ge_req": 0.6075
+ },
+ "E_reference_transmitter": {
+  "sigma_m": 30.0,
+  "offset_m": 30.0,
+  "satellites": 7,
+  "receptions": 47.49976687945585
+ }
+}
