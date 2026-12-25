@@ -1,6 +1,6 @@
 # LEO-MLAT Threat Atlas: SATERA threat catalogue, evidence atlas, LLM review panel and analysis code
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24414178.svg)](https://doi.org/10.5281/zenodo.24414178)  DOI of release 2.1.0; it resolves from the day the Zenodo record is published.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642464.svg)](https://doi.org/10.5281/zenodo.25642464)  DOI of release 2.2.0.
 
 Research data and code behind the paper **"Threat Modeling of GNSS-Independent Space-Based
 Multilateration for Air Traffic Surveillance"** by Bilal Ahmad Kamal, Tiago Cruz and Naghmeh Ivaki
@@ -122,7 +122,7 @@ Stated plainly so that nobody has to guess; details in [docs/LIMITATIONS.md](doc
   could not be recovered (adding any single candidate edge changes no reported value). Three edges are inferred and two are author readings; see
   `data/derived/graph_sensitivity.csv`.
 * The independent human expert validation has a protocol and materials (`validation/`) but **has not been run**.
-* Coordinated biases are bounded analytically and reference transmitters are only calculated; neither is part of the end-to-end simulation.
+* Coordinated biases are bounded analytically and simulated on their own (`simulation/exp_coordinated.py`); reference transmitters are only calculated.
 * The completeness mapping of the language-model listings is single-coded and has not been checked by a second coder.
 * The panel's raters are language models, and the co-authors who checked the 55 threats are not independent raters; a study with
   external human raters has not been run.
@@ -139,7 +139,7 @@ Stated plainly so that nobody has to guess; details in [docs/LIMITATIONS.md](doc
 ## Citation
 
 See [CITATION.cff](CITATION.cff). Until the paper is published, please cite the repository together with the
-manuscript title above. The DOI above identifies release 2.1.0.
+manuscript title above. The DOI above identifies release 2.2.0.
 
 ## Licence
 

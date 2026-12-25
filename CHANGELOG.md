@@ -1,6 +1,13 @@
 # Changelog
 
-## 2.1.0 (25 December 2026), accompanies the manuscript prepared for submission
+## 2.2.0 (25 December 2026), accompanies the manuscript prepared for submission
+
+* **Scores of the clock chains C1 and C2: 15/17 instead of 16/18 (both still High).** The simulation shows that either clock input alone is caught at L1, so GNSS spoofing (T1.11) and the PTP delay (T2.06) must act together. That takes a second adversary class, and the rubric then gives Exploitability 1. The change is in the sheet *Worked* of the workbook. No score of a single threat changed; the single scores of T1.11 and T2.06 assume W1.
+* **New DOI.** This release has its own Zenodo record (10.5281/zenodo.25642464). The record of release 2.1.0 was withdrawn on the day it was published.
+* **Two simulations** (`simulation/`). `exp_l1_duration.py`: the undetected clock error of the joint attack grows with its duration, so the 31 m of `exp_l1.py` is the value for 20 min and not a ceiling. `exp_coordinated.py`: coordinated biases on the reports of a target or on the whole ephemeris pass the residual test in 99 % of the samples; the protection-level alarm misses 93 % of the 400 m shifts, and the cross-check stops only shifts beyond its own threshold.
+* The panel section of the paper is now called *Consistency Review by a Multi-Vendor Panel of Language Models*.
+
+## 2.1.0 (25 December 2026)
 
 * **Coordinated biases, altitude error and reference transmitters.** `geometry/coordinated.py` extends the single-satellite window of `raim.py`. In the nominal 10x20 variant, a bias of up to 30 m on every clock in view moves the position by at most 60 m (24 m for one satellite) even if no L3 check fires, and a residual-free shift of 350 m needs at least 195 m on some satellite. After dropped reports the clock route is open in at least 32, 41 and 61 % of the samples with 6, 4 and 3 reports left. An altitude error of 100 m displaces the solution by at most 33 m. With a reference transmitter, a 30 m offset on one of seven satellites is separated after about 50 receptions (analytic).
 * **Two checks on the PA-DREAD anchors** (`scripts/anchor_checks.py`, now part of `make check`). Lowering Damage to 3 wherever a check up to L3 flags the effect moves 8 of the 51 scored threats from High to Medium in a strong pass and one in a weak pass; scoring every T3 attack as T2 changes the band of one threat. No score in the workbook changed.
