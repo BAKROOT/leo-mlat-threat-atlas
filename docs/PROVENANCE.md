@@ -34,7 +34,7 @@ For the small-part session, B1a run1 and run2 differ in whether the attack-vecto
 ## Validation of the catalogue
 
 1. **LLM panel (blind).** Four models from four vendors rated all 55 threats without seeing the catalogue's own classification or scores, and listed threats from the architecture alone (the runs above).
-2. **Evaluation by the co-authors (yet to be done).** The co-authors will evaluate the panel's agreements and disagreements with the catalogue once the paper is complete; the catalogue will be finalised afterwards.
+2. **Check by the co-authors.** The co-authors read the paper and checked all 55 threats (December 2026). No score, rating or count of the catalogue changed.
 3. **Verification of scores and algorithms.** `make check` recomputes every count the paper states and every PA-DREAD score (388 checks); `make panel` recomputes the panel statistics from the stored replies.
 
 The mapping of the 143 listed threats to the catalogue (completeness) is single-coded and has not been checked by a second coder. The panel statistics are reported for the four models and for the model sets with one model left out, so that no single vendor drives a result.

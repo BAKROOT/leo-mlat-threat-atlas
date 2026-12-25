@@ -1,10 +1,10 @@
 # Panel protocol
 
-How the language-model review was designed, run and analysed. Paper section: 4.11. Companion: [PROVENANCE.md](PROVENANCE.md) records what was actually done with which model.
+How the language-model review was designed, run and analysed. Paper section: 4.10. Companion: [PROVENANCE.md](PROVENANCE.md) records what was actually done with which model.
 
 ## 1. Purpose and position
 
-The catalogue and its scores are the authors' own derivation. The panel is the first stage of validation, to be followed by the co-authors' evaluation (**yet to be done**), with three jobs:
+The catalogue and its scores are the authors' own derivation. The panel was the first stage of validation, before the co-authors checked all 55 threats (December 2026). It has three jobs:
 
 1. **Reproducibility**: can the classification and the scores be reproduced by readers who did not write them?
 2. **Disagreement**: on which records and fields do readers disagree with each other or with the catalogue?
