@@ -23,6 +23,12 @@ def test_asset_reach_statement():
     assert r.returncode == 0, r.stdout[-1500:]
     assert len(pd.read_csv(os.path.join(ROOT, "data/derived/asset_reach.csv"))) == 27
 
+def test_anchor_checks():
+    r = run(["scripts/anchor_checks.py"])
+    assert r.returncode == 0, r.stderr[-1500:]
+    lines = r.stdout.splitlines()
+    assert [l.split("bands changed: ")[1].split(" ")[0] for l in lines] == ["8", "1", "1", "1"], r.stdout
+
 def test_csv_snapshots_have_expected_rows():
     cat = pd.read_csv(os.path.join(ROOT, "data/catalogue/csv/catalogue_55_threats.csv"))
     atl = pd.read_csv(os.path.join(ROOT, "data/atlas/csv/atlas_78_sources.csv"))
