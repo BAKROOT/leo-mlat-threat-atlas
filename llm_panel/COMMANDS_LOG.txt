@@ -1,7 +1,7 @@
 LLM COMMANDS LOG: SATERA / PRISM-LEO expert-panel study
 ======================================================================
-Companion to: Cross-Layer Threat Modelling of GNSS-Independent Space-Based Multilateration
-for Air Traffic Surveillance (IEEE TDSC submission). Authors: B. A. Kamal, N. Ivaki, H. Madeira.
+Companion to: Threat Modeling of GNSS-Independent Space-Based Multilateration
+for Air Traffic Surveillance (IEEE TDSC submission). Authors: B. A. Kamal, T. Cruz, N. Ivaki.
 
 WHAT THIS FOLDER HOLDS (llm_panel/)
   prompts/                 the exact text pasted into each LLM chat (the 'commands'), with SHA256SUMS.txt
