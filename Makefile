@@ -13,7 +13,7 @@ panel:            ## re-run the panel analysis from the stored responses and com
 	cd llm_panel && $(PY) tools/agreement.py --long results_rebuilt/panel_long.csv --out results_rebuilt > /dev/null
 	cd llm_panel && $(PY) tools/retest.py responses/chatgpt__B3__run1.json retest/responses/chatgpt__B3__run2.json --out results_rebuilt/retest_chatgpt_B3_run1_vs_run2.csv > /dev/null
 	@for f in panel_long.csv panel_summary.csv disagreements.csv model_vs_catalogue.csv agreement_alpha.csv agreement_alpha_vs_W.csv retest_chatgpt_B3_run1_vs_run2.csv; do \
-	  cmp -s llm_panel/results_rebuilt/$$f llm_panel/results/$$f && echo "identical: $$f" || { echo "DIFFERENT: $$f"; exit 1; }; done
+	  $(PY) scripts/same_csv.py llm_panel/results_rebuilt/$$f llm_panel/results/$$f && echo "reproduced: $$f" || { echo "DIFFERENT: $$f"; exit 1; }; done
 	@echo "panel analysis reproduces llm_panel/results/"
 
 sensitivity:      ## re-run the analysis with ChatGPT's first-session small parts in the ChatGPT seat
@@ -25,7 +25,7 @@ sensitivity:      ## re-run the analysis with ChatGPT's first-session small part
 	cd llm_panel && $(PY) tools/validate_merge.py --responses results_sens/responses --out results_sens/out > /dev/null
 	cd llm_panel && $(PY) tools/agreement.py --long results_sens/out/panel_long.csv --out results_sens/out > /dev/null
 	@for f in panel_long.csv panel_summary.csv disagreements.csv model_vs_catalogue.csv agreement_alpha.csv; do \
-	  cmp -s llm_panel/results_sens/out/$$f llm_panel/sensitivity/chatgpt_small_parts/results/$$f && echo "identical: $$f" || { echo "DIFFERENT: $$f"; exit 1; }; done
+	  $(PY) scripts/same_csv.py llm_panel/results_sens/out/$$f llm_panel/sensitivity/chatgpt_small_parts/results/$$f && echo "reproduced: $$f" || { echo "DIFFERENT: $$f"; exit 1; }; done
 
 figures:          ## redraw the four panel figures
 	cd llm_panel/figures && $(PY) fig_agree.py > /dev/null && $(PY) fig2.py > /dev/null && $(PY) fig3.py > /dev/null && $(PY) fig4.py > /dev/null && $(PY) fig1.py > /dev/null

@@ -1,6 +1,6 @@
 # LEO-MLAT Threat Atlas: SATERA threat catalogue, evidence atlas, LLM review panel and analysis code
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24414178.svg)](https://doi.org/10.5281/zenodo.24414178)  DOI reserved on Zenodo for release 2.1.0; it resolves once the record is published.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24414178.svg)](https://doi.org/10.5281/zenodo.24414178)  DOI of release 2.1.0; it resolves from the day the Zenodo record is published.
 
 Research data and code behind the paper **"Threat Modeling of GNSS-Independent Space-Based
 Multilateration for Air Traffic Surveillance"** by Bilal Ahmad Kamal, Tiago Cruz and Naghmeh Ivaki
@@ -21,7 +21,7 @@ catalogue, the evidence base and the independent review of the catalogue by four
 | Layers, assets, trust boundaries | 4 layers, 27 assets, 3 inter-layer boundaries, 5 timing assets that cut across all layers |
 | Threat catalogue | 55 threats (T1.01 to T4.15; 16, 12, 12 and 15 per layer), each bound to an asset, an adversary class, graded evidence and a PA-DREAD score. It refines the earlier 17-entry SATERA catalogue (see [below](#how-the-catalogue-relates-to-the-17-entry-satera-catalogue)) |
 | Evidence atlas | 78 published sources, 57 CVE records, 25 mitigations; 53 of the 78 sources cross a layer |
-| Validation | Stage 1: a blind panel of 4 language models from 4 vendors rates all 55 threats (220 ratings, all valid JSON, no repairs) and lists threats unprompted. Stage 2: evaluation by the co-authors (**yet to be done**). Scores and algorithms verified by 388 recomputed checks |
+| Validation | Stage 1: a blind panel of 4 language models from 4 vendors rates all 55 threats (220 ratings, all valid JSON, no repairs) and lists threats unprompted. Stage 2: the co-authors checked all 55 threats (December 2026). Scores and algorithms verified by 388 recomputed checks |
 | Added in 2.0.0 | Edge register with provenance and sensitivity (`graph/`, `data/derived/`), geometry simulations of per-satellite gain, actual errors and dropped reports (`geometry/`), preconditions per threat (`data/derived/preconditions.csv`), decision rules (`docs/DECISION_RULES.md`), validation protocol and scripts (`validation/`) |
 | Added after 2.0.0 | RAIM-style integrity model of the stealth window (`geometry/raim.py`); coordinated biases on several satellites, altitude error and reference transmitters (`geometry/coordinated.py`); two checks on the PA-DREAD anchors (`scripts/anchor_checks.py`); end-to-end simulation of the chains and of two defences (`simulation/`, `make simulate`); `Dockerfile` for one-command reproduction; workbook file renamed to `LEO_MLAT_Threat_Catalogue_v2_0.xlsx` as named in the paper |
 | Checks that run here | 388 recomputed statistics and scores (`make check`), full re-run of the panel analysis (`make panel`), regeneration of the 4 panel figures (`make figures`) |
@@ -37,8 +37,8 @@ catalogue, the evidence base and the independent review of the catalogue by four
    catalogue without seeing the catalogue's own ratings, and separately listed the threats they would expect from the
    architecture alone. The prompts, the replies, the agreement statistics and the figures are in `llm_panel/`
    (paper Sec. 4.10).
-2. **Evaluation by the co-authors (**yet to be done**).** The panel's agreements and disagreements with the catalogue will be evaluated by the
-   co-authors once the paper is complete; the catalogue will be finalised afterwards.
+2. **Check by the co-authors.** The co-authors read the paper and checked all 55 threats (December 2026). No score, rating or count of the
+   catalogue changed. They are not independent raters.
 3. **Verification of scores and algorithms.** Every count the paper reports and every PA-DREAD score is recomputed from the
    workbook by `make check` (388 checks), and the panel statistics are recomputed from the stored replies by `make panel`.
 
@@ -122,10 +122,9 @@ Stated plainly so that nobody has to guess; details in [docs/LIMITATIONS.md](doc
   could not be recovered (adding any single candidate edge changes no reported value). Three edges are inferred and two are author readings; see
   `data/derived/graph_sensitivity.csv`.
 * The independent human expert validation has a protocol and materials (`validation/`) but **has not been run**.
-* The DOI is reserved but the Zenodo record is not published yet.
 * Coordinated biases are bounded analytically and reference transmitters are only calculated; neither is part of the end-to-end simulation.
 * The completeness mapping of the language-model listings is single-coded and has not been checked by a second coder.
-* The panel's raters are language models and the evaluation by the co-authors is **yet to be done**, and an independent study with
+* The panel's raters are language models, and the co-authors who checked the 55 threats are not independent raters; a study with
   external human raters has not been run.
 
 ## Using and extending the work
