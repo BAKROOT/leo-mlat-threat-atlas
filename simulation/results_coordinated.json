@@ -1,0 +1,268 @@
+{
+ "assumptions": {
+  "variant": "10x20, 0 deg",
+  "sigma_m": 30.0,
+  "flights": 60,
+  "epoch_step_s": 5
+ },
+ "no attack, 400 m": {
+  "error_gt_350": [
+   0.0,
+   0.0
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_D1": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.0,
+   0.0
+  ]
+ },
+ "observables, all, 400 m": {
+  "error_gt_350": [
+   0.9944,
+   0.0009
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.9932,
+   0.001
+  ],
+  "undetected_L3_and_D1": [
+   0.9342,
+   0.0119
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.9932,
+   0.001
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.9932,
+   0.001
+  ]
+ },
+ "observables, all but 2, 400 m": {
+  "error_gt_350": [
+   0.9933,
+   0.0011
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.9921,
+   0.0012
+  ],
+  "undetected_L3_and_D1": [
+   0.9332,
+   0.0122
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.9921,
+   0.0012
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.9921,
+   0.0012
+  ]
+ },
+ "ephemeris, 400 m": {
+  "error_gt_350": [
+   0.9944,
+   0.0009
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.9932,
+   0.001
+  ],
+  "undetected_L3_and_D1": [
+   0.9342,
+   0.0119
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.9932,
+   0.001
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.9932,
+   0.001
+  ]
+ },
+ "single satellite, 400 m": {
+  "error_gt_350": [
+   0.9914,
+   0.0012
+  ],
+  "L3_alarm": [
+   0.999,
+   0.0005
+  ],
+  "undetected_L3": [
+   0.001,
+   0.0005
+  ],
+  "undetected_L3_and_D1": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.001,
+   0.0005
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.001,
+   0.0005
+  ]
+ },
+ "no attack, 1000 m": {
+  "error_gt_350": [
+   0.0,
+   0.0
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_D1": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.0,
+   0.0
+  ]
+ },
+ "observables, all, 1000 m": {
+  "error_gt_350": [
+   1.0,
+   0.0
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.9988,
+   0.0004
+  ],
+  "undetected_L3_and_D1": [
+   0.9389,
+   0.0119
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.9988,
+   0.0004
+  ]
+ },
+ "observables, all but 2, 1000 m": {
+  "error_gt_350": [
+   1.0,
+   0.0
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.9988,
+   0.0004
+  ],
+  "undetected_L3_and_D1": [
+   0.939,
+   0.0119
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.9988,
+   0.0004
+  ]
+ },
+ "ephemeris, 1000 m": {
+  "error_gt_350": [
+   1.0,
+   0.0
+  ],
+  "L3_alarm": [
+   0.0013,
+   0.0004
+  ],
+  "undetected_L3": [
+   0.9988,
+   0.0004
+  ],
+  "undetected_L3_and_D1": [
+   0.9389,
+   0.0119
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.9988,
+   0.0004
+  ]
+ },
+ "single satellite, 1000 m": {
+  "error_gt_350": [
+   1.0,
+   0.0
+  ],
+  "L3_alarm": [
+   1.0,
+   0.0
+  ],
+  "undetected_L3": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_D1": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_500": [
+   0.0,
+   0.0
+  ],
+  "undetected_L3_and_xcheck_1852": [
+   0.0,
+   0.0
+  ]
+ }
+}

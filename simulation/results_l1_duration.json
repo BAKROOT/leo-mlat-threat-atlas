@@ -1,0 +1,206 @@
+{
+ "10 min": {
+  "false_alarms_without_attack": 0,
+  "largest_undetected_clock_error_m": 16.9,
+  "rate_m_per_s": 0.04,
+  "by_rate": {
+   "0.01": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 4.2
+   },
+   "0.015": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 6.3
+   },
+   "0.02": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 8.4
+   },
+   "0.025": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 10.5
+   },
+   "0.03": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 12.7
+   },
+   "0.035": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 14.8
+   },
+   "0.04": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 16.9
+   },
+   "0.05": {
+    "alarms_in_20_runs": 6,
+    "induced_m": 21.1
+   },
+   "0.06": {
+    "alarms_in_20_runs": 14,
+    "induced_m": 25.3
+   },
+   "0.08": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.1": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   }
+  }
+ },
+ "20 min": {
+  "false_alarms_without_attack": 0,
+  "largest_undetected_clock_error_m": 31.1,
+  "rate_m_per_s": 0.03,
+  "by_rate": {
+   "0.01": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 10.4
+   },
+   "0.015": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 15.5
+   },
+   "0.02": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 20.7
+   },
+   "0.025": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 25.9
+   },
+   "0.03": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 31.1
+   },
+   "0.035": {
+    "alarms_in_20_runs": 7,
+    "induced_m": 36.2
+   },
+   "0.04": {
+    "alarms_in_20_runs": 14,
+    "induced_m": 41.4
+   },
+   "0.05": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.06": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.08": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.1": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   }
+  }
+ },
+ "40 min": {
+  "false_alarms_without_attack": 0,
+  "largest_undetected_clock_error_m": 56.1,
+  "rate_m_per_s": 0.025,
+  "by_rate": {
+   "0.01": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 22.5
+   },
+   "0.015": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 33.7
+   },
+   "0.02": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 44.9
+   },
+   "0.025": {
+    "alarms_in_20_runs": 1,
+    "induced_m": 56.1
+   },
+   "0.03": {
+    "alarms_in_20_runs": 9,
+    "induced_m": 67.4
+   },
+   "0.035": {
+    "alarms_in_20_runs": 16,
+    "induced_m": 78.6
+   },
+   "0.04": {
+    "alarms_in_20_runs": 19,
+    "induced_m": 89.8
+   },
+   "0.05": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.06": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.08": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.1": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   }
+  }
+ },
+ "60 min": {
+  "false_alarms_without_attack": 0,
+  "largest_undetected_clock_error_m": 69.0,
+  "rate_m_per_s": 0.02,
+  "by_rate": {
+   "0.01": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 34.5
+   },
+   "0.015": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 51.7
+   },
+   "0.02": {
+    "alarms_in_20_runs": 0,
+    "induced_m": 69.0
+   },
+   "0.025": {
+    "alarms_in_20_runs": 6,
+    "induced_m": 86.2
+   },
+   "0.03": {
+    "alarms_in_20_runs": 13,
+    "induced_m": 103.4
+   },
+   "0.035": {
+    "alarms_in_20_runs": 16,
+    "induced_m": 120.7
+   },
+   "0.04": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.05": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.06": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.08": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   },
+   "0.1": {
+    "alarms_in_20_runs": 20,
+    "induced_m": null
+   }
+  }
+ }
+}
