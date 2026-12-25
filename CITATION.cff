@@ -4,18 +4,18 @@ title: "LEO-MLAT Threat Atlas: threat catalogue, evidence atlas, LLM review pane
 type: dataset
 version: "2.1.0"
 doi: "10.5281/zenodo.24414178"
-date-released: "2026-11-21"
+date-released: "2026-12-25"
 license: CC-BY-4.0
 authors:
   - family-names: Kamal
     given-names: Bilal Ahmad
     affiliation: "Centre for Informatics and Systems of the University of Coimbra (CISUC), Department of Informatics Engineering, University of Coimbra, Portugal"
     email: bilal@dei.uc.pt
+  - family-names: Cruz
+    given-names: Tiago
+    affiliation: "Centre for Informatics and Systems of the University of Coimbra (CISUC), Department of Informatics Engineering, University of Coimbra, Portugal"
   - family-names: Ivaki
     given-names: Naghmeh
-    affiliation: "Centre for Informatics and Systems of the University of Coimbra (CISUC), Department of Informatics Engineering, University of Coimbra, Portugal"
-  - family-names: Madeira
-    given-names: Henrique
     affiliation: "Centre for Informatics and Systems of the University of Coimbra (CISUC), Department of Informatics Engineering, University of Coimbra, Portugal"
 keywords:
   - threat modelling
@@ -29,13 +29,13 @@ repository-code: "https://github.com/BAKROOT/leo-mlat-threat-atlas"
 preferred-citation:
   type: article
   status: in-preparation
-  title: "Cross-Layer Threat Modelling of GNSS-Independent Space-Based Multilateration for Air Traffic Surveillance"
+  title: "Threat Modeling of GNSS-Independent Space-Based Multilateration for Air Traffic Surveillance"
   authors:
     - family-names: Kamal
       given-names: Bilal Ahmad
+    - family-names: Cruz
+      given-names: Tiago
     - family-names: Ivaki
       given-names: Naghmeh
-    - family-names: Madeira
-      given-names: Henrique
   year: 2026
   journal: "IEEE Transactions on Dependable and Secure Computing"

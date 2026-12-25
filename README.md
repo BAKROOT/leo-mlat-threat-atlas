@@ -1,9 +1,9 @@
 # LEO-MLAT Threat Atlas: SATERA threat catalogue, evidence atlas, LLM review panel and analysis code
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24414178.svg)](https://doi.org/10.5281/zenodo.24414178)  Release 2.1.0 is archived on Zenodo; cite it with this DOI together with the paper.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24414178.svg)](https://doi.org/10.5281/zenodo.24414178)  DOI reserved on Zenodo for release 2.1.0; it resolves once the record is published.
 
-Research data and code behind the paper **"Cross-Layer Threat Modelling of GNSS-Independent Space-Based
-Multilateration for Air Traffic Surveillance"** by Bilal Ahmad Kamal, Naghmeh Ivaki and Henrique Madeira
+Research data and code behind the paper **"Threat Modeling of GNSS-Independent Space-Based
+Multilateration for Air Traffic Surveillance"** by Bilal Ahmad Kamal, Tiago Cruz and Naghmeh Ivaki
 (CISUC, University of Coimbra; manuscript in preparation for IEEE Transactions on Dependable and Secure Computing).
 
 The paper builds a layered, propagation-aware threat model of space-based multilateration from low Earth orbit
@@ -23,7 +23,7 @@ catalogue, the evidence base and the independent review of the catalogue by four
 | Evidence atlas | 78 published sources, 57 CVE records, 25 mitigations; 53 of the 78 sources cross a layer |
 | Validation | Stage 1: a blind panel of 4 language models from 4 vendors rates all 55 threats (220 ratings, all valid JSON, no repairs) and lists threats unprompted. Stage 2: evaluation by the co-authors (**yet to be done**). Scores and algorithms verified by 388 recomputed checks |
 | Added in 2.0.0 | Edge register with provenance and sensitivity (`graph/`, `data/derived/`), geometry simulations of per-satellite gain, actual errors and dropped reports (`geometry/`), preconditions per threat (`data/derived/preconditions.csv`), decision rules (`docs/DECISION_RULES.md`), validation protocol and scripts (`validation/`) |
-| Added after 2.0.0 | RAIM-style integrity model of the stealth window (`geometry/raim.py`); end-to-end simulation of the chains and of two defences (`simulation/`, `make simulate`); `Dockerfile` for one-command reproduction; workbook file renamed to `LEO_MLAT_Threat_Catalogue_v2_0.xlsx` as named in the paper |
+| Added after 2.0.0 | RAIM-style integrity model of the stealth window (`geometry/raim.py`); coordinated biases on several satellites, altitude error and reference transmitters (`geometry/coordinated.py`); two checks on the PA-DREAD anchors (`scripts/anchor_checks.py`); end-to-end simulation of the chains and of two defences (`simulation/`, `make simulate`); `Dockerfile` for one-command reproduction; workbook file renamed to `LEO_MLAT_Threat_Catalogue_v2_0.xlsx` as named in the paper |
 | Checks that run here | 388 recomputed statistics and scores (`make check`), full re-run of the panel analysis (`make panel`), regeneration of the 4 panel figures (`make figures`) |
 
 ![Agreement of the panel](docs/images/Fig_panel_agreement.png)
@@ -76,7 +76,7 @@ The 17-entry catalogue is background only; all results of this repository concer
 │   ├── completeness/             mapping of the 143 threats the models listed to the catalogue
 │   ├── figures/                  scripts and output of the four panel figures
 │   └── tools/                    prompt builder, validator/merger, agreement statistics, test-retest
-├── scripts/                      checks against the paper, CSV export, results tables, asset reach
+├── scripts/                      checks against the paper, anchor checks, CSV export, results tables, asset reach
 ├── figures/                      figures of the paper that are not produced by the panel scripts (README inside)
 ├── docs/                         method, data dictionary, panel protocol, results, provenance, limitations
 └── tests/                        pytest suite that runs the checks and the reproduction
@@ -107,8 +107,12 @@ Without `make`, run the commands listed in the [Makefile](Makefile) directly.
 | 55 threats; 16, 12, 12, 15 per layer; STRIDE-tau counts; 16 postulated; 47 High or Critical (Sec. 4.6) | `data/catalogue/` sheet *Catalogue* | `make check` (group A) |
 | PA-DREAD scores and bands derived from the rubric (Sec. 4.8) | `data/catalogue/` sheets *Rubric*, *Catalogue* | `make check` (group B recomputes R, E, D, S and the band for every threat) |
 | 78 sources, 57 CVEs, 25 mitigations, 53 of 78 sources cross a layer (Secs. 4.4, 5) | `data/catalogue/` sheets *Threat Atlas*, *CVE Register*, *Mitigations* (csv in `data/atlas/csv/`) | `make check` (group A) |
-| Cross-layer reach of the assets, fan-in and the reach-against-threat-count correlation (Secs. 5.2, 5.5) | `data/catalogue/` sheet *Assets*, `data/derived/asset_reach.csv` | `python scripts/asset_reach.py` |
-| LLM panel: design, agreement, disagreement, completeness (Sec. 4.10, Table 5 and the supplementary figures) | `llm_panel/`, [docs/RESULTS.md](docs/RESULTS.md) | `make panel`, `make figures` |
+| Cross-layer reach of the assets, fan-in and the reach-against-threat-count correlation (Secs. 5.2, 5.6) | `data/catalogue/` sheet *Assets*, `data/derived/asset_reach.csv` | `python scripts/asset_reach.py` |
+| Stealth window, one satellite: 24 m at most in nominal geometry; share of samples open after dropped reports (Sec. 4.7, Table 2) | `geometry/raim.py`, `geometry/raim_results.json` | `cd geometry && python raim.py` |
+| Coordinated biases: 60 m at most with every clock biased; 195 m needed for a residual-free shift; altitude error; about 50 receptions of a reference transmitter (Secs. 4.7, 6) | `geometry/coordinated.py`, `geometry/coordinated_results.json` | `cd geometry && python coordinated.py` (about 2 min) |
+| Two checks on the anchors: Damage lowered where a check flags the effect; T3 attacks scored as T2 (Sec. 4.8) | `scripts/anchor_checks.py` | `python scripts/anchor_checks.py` |
+| Attack chains over time and defenses D1 and D2 (Sec. 6) | `simulation/` | `make simulate` |
+| LLM panel: design, agreement, disagreement, completeness (Sec. 4.10; table and figures in the supplementary material) | `llm_panel/`, [docs/RESULTS.md](docs/RESULTS.md) | `make panel`, `make figures` |
 
 ## What is not here (yet)
 
@@ -118,7 +122,8 @@ Stated plainly so that nobody has to guess; details in [docs/LIMITATIONS.md](doc
   could not be recovered (adding any single candidate edge changes no reported value). Three edges are inferred and two are author readings; see
   `data/derived/graph_sensitivity.csv`.
 * The independent human expert validation has a protocol and materials (`validation/`) but **has not been run**.
-* The repository has no DOI yet: one is to be minted for the release that accompanies the submission, and the paper will cite it.
+* The DOI is reserved but the Zenodo record is not published yet.
+* Coordinated biases are bounded analytically and reference transmitters are only calculated; neither is part of the end-to-end simulation.
 * The completeness mapping of the language-model listings is single-coded and has not been checked by a second coder.
 * The panel's raters are language models and the evaluation by the co-authors is **yet to be done**, and an independent study with
   external human raters has not been run.
@@ -135,7 +140,7 @@ Stated plainly so that nobody has to guess; details in [docs/LIMITATIONS.md](doc
 ## Citation
 
 See [CITATION.cff](CITATION.cff). Until the paper is published, please cite the repository together with the
-manuscript title above. A DOI will be recorded here at publication.
+manuscript title above. The DOI above identifies release 2.1.0.
 
 ## Licence
 

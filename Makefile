@@ -6,6 +6,7 @@ PY ?= python
 check:            ## recompute the paper's counts and every PA-DREAD score from the workbooks
 	$(PY) scripts/check_paper_counts.py
 	$(PY) scripts/asset_reach.py
+	$(PY) scripts/anchor_checks.py
 
 panel:            ## re-run the panel analysis from the stored responses and compare with llm_panel/results/
 	cd llm_panel && $(PY) tools/validate_merge.py --out results_rebuilt > /dev/null
@@ -37,7 +38,7 @@ tables:           ## regenerate docs/RESULTS_TABLES.md
 	$(PY) scripts/make_results_tables.py
 
 simulate:         ## geometry, integrity model and end-to-end simulation (about 20 min)
-	cd geometry && $(PY) hdop3.py > /dev/null && $(PY) gain.py > /dev/null && $(PY) gain2.py > /dev/null && $(PY) gain3.py > /dev/null && $(PY) raim.py > /dev/null
+	cd geometry && $(PY) hdop3.py > /dev/null && $(PY) gain.py > /dev/null && $(PY) gain2.py > /dev/null && $(PY) gain3.py > /dev/null && $(PY) raim.py > /dev/null && $(PY) coordinated.py > /dev/null
 	cd simulation && $(PY) exp_window.py > /dev/null && $(PY) exp_l1.py > /dev/null && $(PY) exp_chain.py > /dev/null && $(PY) exp_w5.py > /dev/null
 	@echo "results written to geometry/*.json and simulation/*.json"
 
