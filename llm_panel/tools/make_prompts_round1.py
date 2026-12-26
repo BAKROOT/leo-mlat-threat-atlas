@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Generate the SATERA LLM-panel prompt pack from the extended catalogue workbook.
+"""Generate the SATERA LLM-panel prompt pack from the extended catalog workbook.
 
-Usage (from llm_panel/):  python tools/make_prompts_round1.py <catalogue.xlsx> <outdir>
+Usage (from llm_panel/):  python tools/make_prompts_round1.py <catalog.xlsx> <outdir>
 Writes <outdir>/prompts/ (A, B1-B4, manifest.json, and the small-part variants used in the ChatGPT sensitivity run).
 
 Blind design: threat cards carry only identification, mechanism, vector, asset IDs and
 the bound atlas sources (without our evidence level). No STRIDE-tau, goals, tier, class,
-evidence level, reach, score or band of the catalogue appears in any prompt.
+evidence level, reach, score or band of the catalog appears in any prompt.
+
+The models saw the wording of the workbook of releases up to 2.3.0 (British spelling). That wording is kept in
+prompts/wording_as_sent.json and is used here, so that the prompts are rebuilt byte for byte; the workbook itself now
+uses American spelling. The prompt text below is therefore left in the spelling that was sent.
 """
 import json, os, re, sys
 import openpyxl
@@ -58,7 +62,8 @@ def scrub(text):
     return text
 
 # ----------------------------------------------------------------- data
-ws = wb["Catalogue"]
+ws = wb["Catalog"]
+SENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "wording_as_sent.json"), encoding="utf-8"))
 hdr = {ws.cell(4, c).value: c for c in range(1, ws.max_column + 1)}
 threats = []
 for r in range(5, ws.max_row + 1):
@@ -67,9 +72,9 @@ for r in range(5, ws.max_row + 1):
         continue
     threats.append(dict(
         id=tid, layer=ws.cell(r, hdr["Layer"]).value,
-        title=ws.cell(r, hdr["Threat"]).value,
-        desc=scrub(str(ws.cell(r, hdr["Description (mechanism level)"]).value)),
-        vector=str(ws.cell(r, hdr["Attack vector"]).value),
+        title=SENT["threats"][tid]["title"],
+        desc=scrub(SENT["threats"][tid]["desc"]),
+        vector=SENT["threats"][tid]["vector"],
         assets=str(ws.cell(r, hdr["Asset(s)"]).value),
     ))
 assert len(threats) == 55, len(threats)
@@ -92,7 +97,7 @@ for r in range(4, wsa.max_row + 1):
     if a and re.match(r"A\d\.\d$", str(a)):
         tb = wsa.cell(r, 7).value
         tb = "none" if tb in (None, "---") else tb
-        assets.append((a, wsa.cell(r, 2).value, f"L{int(wsa.cell(r,3).value)}", wsa.cell(r, 4).value, tb))
+        assets.append((a, SENT["assets"][a][0], f"L{int(wsa.cell(r,3).value)}", SENT["assets"][a][1], tb))
 assert len(assets) == 27
 
 def asset_table():

@@ -2,14 +2,14 @@
 """
 SATERA LLM panel: validate the JSON returned by each LLM, write repair prompts for the
 files that fail, and merge everything into Panel_Review.xlsx (+ CSVs) with agreement
-statistics and a disagreement list against the catalogue.
+statistics and a disagreement list against the catalog.
 
 Usage (from the llm_panel folder):
     python tools/validate_merge.py
 Options:
     --responses responses      folder with the saved JSON files
     --prompts   prompts        folder with manifest.json
-    --catalogue ../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx
+    --catalog ../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx
     --out       results
 
 File names in the responses folder:  <model>__<prompt>__run<N>.json   e.g. claude__B1__run1.json
@@ -118,7 +118,7 @@ def to_bool(v):
 
 # ------------------------------------------------------------------ record validation
 def check_rating(rec, expected_layer_prefix, asset_ids):
-    """Normalise one rating record; return (clean_record, errors, warnings)."""
+    """Normalize one rating record; return (clean_record, errors, warnings)."""
     err, warn = [], []
     c = {}
     c["id"] = str(rec.get("id", "")).strip().upper()
@@ -238,10 +238,10 @@ def check_elicit(rec, asset_ids):
     return c, err
 
 
-# ------------------------------------------------------------------ catalogue (reference answers)
+# ------------------------------------------------------------------ catalog (reference answers)
 def load_catalogue(path):
     wb = openpyxl.load_workbook(path, data_only=True)
-    ws = wb["Catalogue"]
+    ws = wb["Catalog"]
     h = {ws.cell(4, c).value: c for c in range(1, ws.max_column + 1)}
     rows = []
     for r in range(5, ws.max_row + 1):
@@ -292,15 +292,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--responses", default="responses")
     ap.add_argument("--prompts", default="prompts")
-    ap.add_argument("--catalogue", default="../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx")
+    ap.add_argument("--catalog", default="../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx")
     ap.add_argument("--out", default="results")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     manifest = json.load(open(os.path.join(a.prompts, "manifest.json")))
-    cat, assets = load_catalogue(a.catalogue)
+    cat, assets = load_catalogue(a.catalog)
     asset_ids = set(assets)
     all_expected = [i for p in manifest.values() if p["expected_ids"] and not p.get("small") for i in p["expected_ids"]]
-    assert sorted(all_expected) == sorted(cat.index), "manifest and catalogue disagree"
+    assert sorted(all_expected) == sorted(cat.index), "manifest and catalog disagree"
 
     files = sorted(f for f in os.listdir(a.responses) if f.lower().endswith((".json", ".txt")))
     pat = re.compile(r"^(?P<model>[a-z0-9]+)__(?P<prompt>A|B[1-4][a-h]?)__run(?P<run>\d+)(?:__fix(?P<fix>\d+))?\.(json|txt)$", re.I)
@@ -603,7 +603,7 @@ def main():
             row[f"tag_{k}"] = v
             if v != "agree":
                 drows.append(dict(id=tid, title=ref.title, field=k, tag=v,
-                                  catalogue=row.get(f"{k}_cat", row.get("goals_cat") if k == "goals" else ""),
+                                  catalog=row.get(f"{k}_cat", row.get("goals_cat") if k == "goals" else ""),
                                   panel=row.get(f"{k}_panel", row.get(f"{k}_panel_median", row.get("goals_panel") if k == "goals" else "")),
                                   spread=row.get(f"{k}_share", row.get(f"{k}_iqr", ""))))
         srows.append(row)
@@ -630,7 +630,7 @@ def main():
         r = dict(model=m, n_threats=len(d))
         for k in ["layer", "stride_primary", "tier", "evidence", "is_enabler"]:
             r[f"{k} exact match"] = round(float((d[k].astype(str) == d[k + "_cat"].astype(str)).mean()), 3)
-        r["stride: catalogue primary in model primary or secondary"] = round(float(np.mean([cat.loc[i, "stride_primary"] in x for i, x in d.stride_any.items()])), 3)
+        r["stride: catalog primary in model primary or secondary"] = round(float(np.mean([cat.loc[i, "stride_primary"] in x for i, x in d.stride_any.items()])), 3)
         for k in SCORES:
             ok = d[k].notna() & d[k + "_cat"].notna()
             r[f"{k} within +-1"] = round(float((abs(d.loc[ok, k] - d.loc[ok, k + "_cat"]) <= 1).mean()), 3) if ok.any() else np.nan
@@ -642,7 +642,7 @@ def main():
         r["goal-set Jaccard (mean)"] = round(float(np.mean(jac)), 3)
         ok = d.S_strong.notna() & d.S_strong_cat.notna()
         if ok.sum() > 2:
-            r["S_strong Spearman vs catalogue"] = round(float(spearmanr(d.loc[ok, "S_strong"], d.loc[ok, "S_strong_cat"])[0]), 3)
+            r["S_strong Spearman vs catalog"] = round(float(spearmanr(d.loc[ok, "S_strong"], d.loc[ok, "S_strong_cat"])[0]), 3)
             ok2 = ok & d.band_strong.notna()
             r["band_strong exact match"] = round(float((d.loc[ok2, "band_strong"] == d.loc[ok2, "band_strong_cat"]).mean()), 3)
             top = lambda s_: set(s_.sort_values(ascending=False).head(10).index)
@@ -663,11 +663,11 @@ def main():
         dict(metric="threats rated by at least one model", value=len(S)),
         dict(metric="threats needing adjudication", value=int(S.needs_adjudication.sum()) if len(S) else 0),
         dict(metric="models in panel", value=len(models)),
-        dict(metric="panel S_strong Spearman vs catalogue (median of models)",
+        dict(metric="panel S_strong Spearman vs catalog (median of models)",
              value=round(float(spearmanr(S.dropna(subset=["S_strong_panel_median", "S_strong_cat"]).S_strong_panel_median,
                                          S.dropna(subset=["S_strong_panel_median", "S_strong_cat"]).S_strong_cat.astype(float))[0]), 3)
              if S[["S_strong_panel_median", "S_strong_cat"]].dropna().shape[0] > 2 else np.nan),
-        dict(metric="panel band_strong equals catalogue band (share of scored threats)",
+        dict(metric="panel band_strong equals catalog band (share of scored threats)",
              value=round(float((S.dropna(subset=["band_strong_panel"]).band_strong_panel == S.dropna(subset=["band_strong_panel"]).band_strong_cat).mean()), 3)
              if S.band_strong_panel.notna().any() else np.nan),
     ])

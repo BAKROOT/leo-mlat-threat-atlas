@@ -4,7 +4,7 @@ Agreement between the LLM raters: Krippendorff's alpha AND Kendall's W, side by 
 
 Usage (from the llm_panel folder, after validate_merge.py has written results/panel_long.csv):
     python tools/agreement.py --long results/panel_long.csv \
-        --catalogue ../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx --out results
+        --catalog ../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx --out results
 
 What it computes (items = threats, raters = models)
   * Krippendorff's alpha with an interval metric and, for ordinal codes, an ordinal metric.
@@ -17,7 +17,7 @@ What it computes (items = threats, raters = models)
   * Dimensions: D, R, E, A, Di (strong, weak), S (strong, weak) and the DREAD split
     Impact = D + A and Likelihood = R + E + Di; ordinal codes for tier, evidence and band.
   * Three rater sets: 4 LLMs; the same without Claude (vendor-effect check);
-    4 LLMs + the authors' catalogue as a fifth rater.
+    4 LLMs + the authors' catalog as a fifth rater.
   * Contested items: threats that need a round-2 look under a stated rule.
 Requires: Python 3.9+, pandas, numpy, scipy, openpyxl.
 """
@@ -154,13 +154,13 @@ def build_matrices(L, models, cat=None):
         c5["band_code"] = c5["band_strong"].map(ORD_BAND)
         for label, (P, c) in list(out.items()):
             P5 = P.copy()
-            P5["catalogue"] = c5[c].reindex(P5.index)
+            P5["catalog"] = c5[c].reindex(P5.index)
             out[label] = (P, c, P5)
     return out
 
 
 def load_catalogue(path):
-    df = pd.read_excel(path, sheet_name="Catalogue", header=3)
+    df = pd.read_excel(path, sheet_name="Catalog", header=3)
     df = df.rename(columns={"Di strong": "Di_strong", "Di weak": "Di_weak", "S strong": "S_strong", "S weak": "S_weak",
                             "Band strong": "band_strong", "Tier code": "tier", "Evidence": "evidence"})
     df = df.set_index("ID")
@@ -183,18 +183,18 @@ def stats_for(P, kind_ordinal):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--long", default="results/panel_long.csv")
-    ap.add_argument("--catalogue", default="../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx")
+    ap.add_argument("--catalog", default="../data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx")
     ap.add_argument("--out", default="results")
     a = ap.parse_args()
     L = pd.read_csv(a.long)
     models = sorted(L.model.unique())
-    cat = load_catalogue(a.catalogue)
+    cat = load_catalogue(a.catalog)
     mats = build_matrices(L, models, cat)
     ordinal_dims = {"Tier (ordinal)", "Evidence level (ordinal)", "Band strong (ordinal)"}
 
     sets = {"4 LLMs": lambda t: t[0],
             "3 LLMs (no Claude)": lambda t: t[0].drop(columns=["claude"]) if "claude" in t[0] else t[0],
-            "4 LLMs + catalogue": lambda t: t[2]}
+            "4 LLMs + catalog": lambda t: t[2]}
     rows = []
     for dim, t in mats.items():
         for sname, f in sets.items():
@@ -222,7 +222,7 @@ def main():
         r = {"dimension": dim}
         for m in models:
             r[m] = t[0][m].mean()
-        r["catalogue"] = t[2]["catalogue"].mean()
+        r["catalog"] = t[2]["catalog"].mean()
         off.append(r)
     OFF = pd.DataFrame(off)
 
