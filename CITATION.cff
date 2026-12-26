@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it together with the manuscript below."
-title: "LEO-MLAT Threat Atlas: threat catalogue, evidence atlas, LLM review panel and analysis code for GNSS-independent space-based multilateration"
+title: "LEO-MLAT Threat Atlas: threat catalog, evidence atlas, LLM review panel and analysis code for GNSS-independent space-based multilateration"
 type: dataset
-version: "2.3.0"
+version: "2.4.0"
 doi: "10.5281/zenodo.25642463"
 date-released: "2026-12-26"
 license: CC-BY-4.0
@@ -18,7 +18,7 @@ authors:
     given-names: Naghmeh
     affiliation: "Centre for Informatics and Systems of the University of Coimbra (CISUC), Department of Informatics Engineering, University of Coimbra, Portugal"
 keywords:
-  - threat modelling
+  - threat modeling
   - cross-layer attacks
   - multilateration
   - ADS-B

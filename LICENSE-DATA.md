@@ -1,17 +1,17 @@
-# Licence for data, prompts, responses, figures and documentation
+# License for data, prompts, responses, figures and documentation
 
 Unless a file says otherwise, everything in this repository that is not source code is released under the
-**Creative Commons Attribution 4.0 International licence (CC BY 4.0)**:
+**Creative Commons Attribution 4.0 International license (CC BY 4.0)**:
 <https://creativecommons.org/licenses/by/4.0/legalcode>.
 
 This covers the workbooks and CSV files in `data/`, the prompts, responses, results and figures in `llm_panel/`
 and `figures/`, and the documents in `docs/`. You may share and adapt them for any purpose, including commercially,
-if you give appropriate credit (cite the paper and this repository, see `CITATION.cff`), link to the licence and
+if you give appropriate credit (cite the paper and this repository, see `CITATION.cff`), link to the license and
 indicate whether you made changes.
 
-Source code (`*.py`, `Makefile`, `tests/`) is released under the MIT licence in `LICENSE`.
+Source code (`*.py`, `Makefile`, `tests/`) is released under the MIT license in `LICENSE`.
 
-## What the licence does not cover
+## What the license does not cover
 
 * **Third-party works named in the atlas.** The atlas lists titles, authors, venues and links of published papers, CVE
   identifiers, and technique identifiers of MITRE ATT&CK and SPARTA. These identifiers and the cited works belong to their
@@ -22,5 +22,5 @@ Source code (`*.py`, `Makefile`, `tests/`) is released under the MIT licence in 
 
 ## Authorship
 
-The catalogue, the evidence atlas, the analysis scripts and the figure scripts are the work of the authors named in `CITATION.cff`.
-How the catalogue was validated is described in `docs/PROVENANCE.md`.
+The catalog, the evidence atlas, the analysis scripts and the figure scripts are the work of the authors named in `CITATION.cff`.
+How the catalog was validated is described in `docs/PROVENANCE.md`.
