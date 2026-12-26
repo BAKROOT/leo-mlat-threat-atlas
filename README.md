@@ -1,6 +1,6 @@
 # LEO-MLAT Threat Atlas: SATERA threat catalogue, evidence atlas, LLM review panel and analysis code
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642464.svg)](https://doi.org/10.5281/zenodo.25642464)  DOI of release 2.2.0.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642463.svg)](https://doi.org/10.5281/zenodo.25642463)  DOI of all versions (opens the latest).
 
 Research data and code behind the paper **"Threat Modeling of GNSS-Independent Space-Based
 Multilateration for Air Traffic Surveillance"** by Bilal Ahmad Kamal, Tiago Cruz and Naghmeh Ivaki
@@ -139,7 +139,8 @@ Stated plainly so that nobody has to guess; details in [docs/LIMITATIONS.md](doc
 ## Citation
 
 See [CITATION.cff](CITATION.cff). Until the paper is published, please cite the repository together with the
-manuscript title above. The DOI above identifies release 2.2.0.
+manuscript title above. The DOI above stands for all versions and opens the
+latest one; this is release 2.3.0. Each release also has a DOI of its own on Zenodo.
 
 ## Licence
 

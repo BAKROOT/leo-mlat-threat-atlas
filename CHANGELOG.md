@@ -1,6 +1,14 @@
 # Changelog
 
-## 2.2.0 (25 December 2026), accompanies the manuscript prepared for submission
+## 2.3.0 (26 December 2026), accompanies the manuscript prepared for submission
+
+* **Duration of the joint clock attack** (`simulation/exp_l1_duration.py`, 2000 runs per rate, 10 min to 8 h). With an alarm in at most 5 % of the runs the error of one clock reaches 17 m after 10 min, 31 m after 20 min, 50 m after 40 min, 60 m after 1 h and 71 m after 2 h (release 2.2.0 gave 56 and 69 m for 40 and 60 min, from 20 runs per rate). A ramp to 175 m, which moves the position by 350 m if every clock in view is biased with the worst signs, raises an alarm in 49 % of the runs in 2 h and in 17 % in 4 h (6 % without an attack). The clock route is therefore closed in the nominal geometry for attacks of up to about two hours, not for any duration.
+* **Other limits than 350 m** (`simulation/exp_limit.py`): 185.2 and 926 m (0.1 and 0.5 NM). The 30 m step stays harmless in the nominal geometry and coordinated shifts stay invisible to the residual test with all three limits.
+* **Coordinated ephemeris bias: total 19, not 18.** The cap on Affected users of a weak pass (a region) does not apply to a bias that needs no weak pass. Stated in the sheet *Worked*; no score of a threat or of a chain in the table changed.
+* **Form for the expert validation** (`validation/Expert_rating_form.xlsx`, built by `validation/make_form.py`). One workbook for human raters in place of the prompt cards: the system, the scales, the 20 sampled threats and the rating cells, without any of our values. The plan now lets a rater do only the layers closest to their field and asks in addition whether each threat is valid. No rating has been collected yet.
+* **DOI.** The repository and the paper now cite the DOI of all versions (10.5281/zenodo.25642463), which opens the latest release.
+
+## 2.2.0 (25 December 2026)
 
 * **Scores of the clock chains C1 and C2: 15/17 instead of 16/18 (both still High).** The simulation shows that either clock input alone is caught at L1, so GNSS spoofing (T1.11) and the PTP delay (T2.06) must act together. That takes a second adversary class, and the rubric then gives Exploitability 1. The change is in the sheet *Worked* of the workbook. No score of a single threat changed; the single scores of T1.11 and T2.06 assume W1.
 * **New DOI.** This release has its own Zenodo record (10.5281/zenodo.25642464). The record of release 2.1.0 was withdrawn on the day it was published.

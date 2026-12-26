@@ -39,7 +39,7 @@ tables:           ## regenerate docs/RESULTS_TABLES.md
 
 simulate:         ## geometry, integrity model and end-to-end simulation (about 20 min)
 	cd geometry && $(PY) hdop3.py > /dev/null && $(PY) gain.py > /dev/null && $(PY) gain2.py > /dev/null && $(PY) gain3.py > /dev/null && $(PY) raim.py > /dev/null && $(PY) coordinated.py > /dev/null
-	cd simulation && $(PY) exp_window.py > /dev/null && $(PY) exp_l1.py > /dev/null && $(PY) exp_chain.py > /dev/null && $(PY) exp_w5.py > /dev/null && $(PY) exp_l1_duration.py > /dev/null && $(PY) exp_coordinated.py > /dev/null
+	cd simulation && $(PY) exp_window.py > /dev/null && $(PY) exp_l1.py > /dev/null && $(PY) exp_chain.py > /dev/null && $(PY) exp_w5.py > /dev/null && $(PY) exp_l1_duration.py > /dev/null && $(PY) exp_coordinated.py > /dev/null && $(PY) exp_limit.py > /dev/null
 	@echo "results written to geometry/*.json and simulation/*.json"
 
 test:             ## everything under pytest
