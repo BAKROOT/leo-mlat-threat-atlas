@@ -9,7 +9,11 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.utils import get_column_letter as L
 C='validation/cards/'
 txt=[open(f,encoding='utf-8').read() for f in sorted(glob.glob(C+'*.txt'))]
+# the cards keep the British spelling shown to the models; the form for people uses American spelling (words only, titles of cited papers unchanged)
+US={"Authorised": "Authorized", "Localisation": "Localization", "Synchronisation": "Synchronization", "Synchronisation-policy": "Synchronization-policy", "authorised": "authorized", "centre": "center", "defences": "defenses", "localisation": "localization", "modelling": "modeling", "organisational": "organizational", "organised": "organized", "prioritise": "prioritize", "realised": "realized", "synchronisation": "synchronization", "synchronised": "synchronized", "time-synchronised": "time-synchronized", "virtualisation": "virtualization"}
+us=lambda s:re.sub(r'[A-Za-z-]+',lambda m:US.get(m[0],m[0]),s)
 assets=re.findall(r'^(A\d\.\d) \| ([^|]+) \| (L\d) \| ([^|]+) \| TB: (.+)$',txt[0],re.M); assert len(assets)==27
+assets=[tuple(us(x) for x in a) for a in assets]
 an={a[0]:a[1].strip() for a in assets}
 recs=[]
 for t in txt:
@@ -20,12 +24,12 @@ for t in txt:
         ass=g('Asset(s) named by the authors').split(', ')
         src=[re.sub(r'^\s+- #\d+ ','',s) for s in re.findall(r'^\s+- #.+$',r,re.M)]
         src=[s.replace('path evidence (non-malicious failure)','accidental failure, not an attack').replace('; attack evidence]',']') for s in src]
-        recs.append((m[1],m[2],m[3].strip(),g('Mechanism'),g('Attack vector'),'\n'.join(f'{a} {an[a]}' for a in ass),'\n'.join('• '+s for s in src) or 'None cited'))
+        recs.append((m[1],m[2],us(m[3].strip()),us(g('Mechanism')),us(g('Attack vector')),'\n'.join(f'{a} {an[a]}' for a in ass),'\n'.join('• '+s for s in src) or 'None cited'))
 assert len(recs)==20
 F='Arial'; navy='1F3A5F'
 f=lambda **k:Font(name=F,size=k.pop('size',10),**k)
 wrap=Alignment(wrap_text=True,vertical='top'); thin=Side(style='thin',color='BFC5CE'); box=Border(left=thin,right=thin,top=thin,bottom=thin)
-hd=PatternFill('solid',fgColor=navy); inp=PatternFill('solid',fgColor='FFF9DB'); sec=PatternFill('solid',fgColor='E6ECF4'); grey=PatternFill('solid',fgColor='EFEFEF')
+hd=PatternFill('solid',fgColor=navy); inp=PatternFill('solid',fgColor='FFF9DB'); sec=PatternFill('solid',fgColor='E6ECF4'); gray=PatternFill('solid',fgColor='EFEFEF')
 wb=Workbook()
 def title(ws,s,n):
     ws.sheet_view.showGridLines=False
@@ -49,13 +53,13 @@ title(ws,'Expert rating form: 20 threats to space-based multilateration',2)
 ws['A2']='CISUC, University of Coimbra: Bilal Ahmad Kamal, Tiago Cruz, Naghmeh Ivaki'; ws['A2'].font=f(color='555555')
 r=table(ws,4,['Step','What to do'],[
  ('1. Read','Sheet 2 (the system, about 5 minutes) and sheet 3 (the scales, about 10 minutes).'),
- ('2. Rate','Sheet 4: one row per threat. Fill in the yellow cells only; most have a drop-down list. A grey example row shows the format.'),
+ ('2. Rate','Sheet 4: one row per threat. Fill in the yellow cells only; most have a drop-down list. A gray example row shows the format.'),
  ('3. Comment','Sheet 5: threats you miss, and places where the scales were unclear. This is optional but very useful to us.'),
  ('4. Return','Save the file and send it back by email to Bilal Ahmad Kamal (bilal@dei.uc.pt).'),
  ('Short of time?','Rate the layer closest to your field first (4 to 6 threats). A partly filled form is still useful.')])
 r=head(ws,r,'Please')
 r=table(ws,r,['Rule','Why'],[
- ('Use only this file and your own knowledge','Our own ratings are left out on purpose. Please do not look up our paper, catalogue or repository before you send the form.'),
+ ('Use only this file and your own knowledge','Our own ratings are left out on purpose. Please do not look up our paper, catalog or repository before you send the form.'),
  ('Do not discuss the threats with other raters','We measure the agreement between independent experts.'),
  ('Disagree freely','A threat may be wrong, duplicated or out of scope. Finding this is the purpose of the study.'),
  ('Leave a cell empty if you cannot decide','Please say why in the comment. An empty cell is better than a guess.'),
@@ -68,7 +72,7 @@ for q in ['Name','Affiliation and position','Main field','Years of experience in
 dv=DataValidation(type='list',formula1='"Satellite security,GNSS and timing,ADS-B and multilateration,Cyber-physical security,Other"',allow_blank=True); ws.add_data_validation(dv); dv.add(f'B{start+2}')
 dv=DataValidation(type='list',formula1='"Yes,No"',allow_blank=True); ws.add_data_validation(dv); dv.add(f'B{start+5}')
 r+=1; r=head(ws,r,'How we use your answers')
-c=ws.cell(r,1,'We use the ratings only to measure the agreement between experts and with our catalogue (Krippendorff\'s alpha). Results are reported in aggregate, and individual answers are not linked to a name. You may stop at any time or ask us to delete your answers before the results are published.')
+c=ws.cell(r,1,'We use the ratings only to measure the agreement between experts and with our catalog (Krippendorff\'s alpha). Results are reported in aggregate, and individual answers are not linked to a name. You may stop at any time or ask us to delete your answers before the results are published.')
 ws.merge_cells(start_row=r,start_column=1,end_row=r,end_column=2); c.alignment=wrap; c.font=f(); ws.row_dimensions[r].height=44
 r+=2; ws.cell(r,1,'Threats fully rated').font=f(bold=True); ws.cell(r,2,"=COUNTIF('4 Rating'!V7:V26,\"complete\")&\" of 20\"").font=f(bold=True)
 # 2 system
@@ -105,9 +109,9 @@ r=table(ws,r,['Code','Name','Meaning'],[
 r=head(ws,r,'Evidence level (the strongest published support for the threat)')
 r=table(ws,r,['Code','Name','Meaning'],[('E3','Observed','Observed in operation or documented incident.'),('E2','Demonstrated','Demonstrated on real hardware.'),('E1','Simulated','Simulated or proof of concept.'),('E0','Theoretical','Theoretical or survey.'),('P','Postulated','No published mechanism.')])
 r=head(ws,r,'Adversary class (choose the main one)')
-r=table(ws,r,['Code','Name','Usual tier'],[('AC1','Deceptive or deceived aircraft','T1'),('AC2','RF-local emitter','T1'),('AC3','Synchronised multi-emitter','T2'),('AC4','Timing adversary','T2 to T3'),('AC5','Link adversary','T2 to T3'),('AC6','Ground-segment intruder','T2'),('AC7','Insider or supplier with authorised access','T2')])
+r=table(ws,r,['Code','Name','Usual tier'],[('AC1','Deceptive or deceived aircraft','T1'),('AC2','RF-local emitter','T1'),('AC3','Synchronized multi-emitter','T2'),('AC4','Timing adversary','T2 to T3'),('AC5','Link adversary','T2 to T3'),('AC6','Ground-segment intruder','T2'),('AC7','Insider or supplier with authorized access','T2')])
 r=head(ws,r,'Tier (the capability the attack needs)')
-r=table(ws,r,['Code','Name','Meaning'],[('T1p','Individual, public tools','Commercial software-defined radios and public tools.'),('T1c','Individual, custom software','Cost of the order of 1,000 EUR.'),('T2','Organised group','Several time-synchronised transmitters, published ephemerides, remote IT access.'),('T3','State-level actor','Tracks satellites, can place an insider, sustains operations.'),('T3x','T3 plus a second class','Tier T3 with an insider or with two adversary classes.')])
+r=table(ws,r,['Code','Name','Meaning'],[('T1p','Individual, public tools','Commercial software-defined radios and public tools.'),('T1c','Individual, custom software','Cost of the order of 1,000 EUR.'),('T2','Organized group','Several time-synchronized transmitters, published ephemerides, remote IT access.'),('T3','State-level actor','Tracks satellites, can place an insider, sustains operations.'),('T3x','T3 plus a second class','Tier T3 with an insider or with two adversary classes.')])
 r=head(ws,r,'PA-DREAD scores (whole numbers from 1 to 5; 5 is the riskier end)')
 r=table(ws,r,['Score','Question','Anchors'],[
 ('D  Damage','What is the worst consequence at air traffic management?','5 displacement: a real aircraft shown at a wrong position with a nominal integrity mark\n4 deception: a fabricated target or a wrong integrity verdict\n3 regional denial or flagged degradation (Affected users 3 or more)\n2 local denial (Affected users 2 or less)\n1 disclosure only\nn/a for an enabler: a threat with no consequence of its own, which only makes another threat easier or harder to detect'),
@@ -130,7 +134,7 @@ for a,b,s in [(1,7,'The threat (read only)'),(8,21,'Your rating'),(22,22,'')]:
     c=ws.cell(4,a,s); c.font=f(bold=True,color=navy); c.fill=sec; c.alignment=Alignment(horizontal='left')
 ex=['Example','L1','Dummy threat','Example only: these values belong to no threat in the list.','','','','valid','S','none','E1','AC2','T1p',4,3,5,2,3,3,3,'One or two short sentences are enough.','(example)']
 for j,v in enumerate(ex,1):
-    c=ws.cell(6,j,v); c.fill=grey; c.border=box; c.font=f(italic=True,color='666666'); c.alignment=Alignment(wrap_text=True,vertical='top',horizontal='center' if 8<=j<=20 or j==22 else 'left')
+    c=ws.cell(6,j,v); c.fill=gray; c.border=box; c.font=f(italic=True,color='666666'); c.alignment=Alignment(wrap_text=True,vertical='top',horizontal='center' if 8<=j<=20 or j==22 else 'left')
 ws.row_dimensions[6].height=32
 for i,rec in enumerate(recs):
     r=7+i
@@ -174,4 +178,7 @@ for ws in wb:
     ws.page_margins.left=ws.page_margins.right=0.4
 wb['4 Rating'].print_title_rows='4:5'
 wb.properties.creator='Bilal Ahmad Kamal'; wb.properties.title='Expert rating form: 20 threats to space-based multilateration'
+for row in wb['2 System'].iter_rows():
+    for c in row:
+        if isinstance(c.value,str): c.value=us(c.value)
 O='validation/Expert_rating_form.xlsx'; wb.save(O); print(O)
