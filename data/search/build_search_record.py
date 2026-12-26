@@ -1,9 +1,9 @@
 """Merge the database exports of the literature search, remove duplicates and mark the studies of data/atlas/csv/paper_alignment.csv.
 
 Usage: python build_search_record.py --raw RAW_DIR --bib mybibliography.bib [--out OUT_DIR]
-RAW_DIR holds the exports, named {scopus,ieee,acm,arxiv}_Q{1,2,3}.{csv,csv,bib,xml} (not redistributed here: database licences).
+RAW_DIR holds the exports, named {scopus,ieee,acm,arxiv}_Q{1,2,3}.{csv,csv,bib,xml} (not redistributed here: database licenses).
 Writes records.csv (one row per unique record, with abstracts: keep it local) and counts.json.
-Duplicates: same DOI (case-insensitive), else same normalised title with years at most one apart."""
+Duplicates: same DOI (case-insensitive), else same normalized title with years at most one apart."""
 import argparse, csv, json, re, glob, os, unicodedata
 import xml.etree.ElementTree as ET
 import pandas as pd
@@ -99,7 +99,7 @@ for r in rows:
     groups[g].append(r)
     if r['doi']: by_doi.setdefault(r['doi'], g)
 
-# the 41 retained studies (bib keys from the paper) matched by DOI or normalised title
+# the 41 retained studies (bib keys from the paper) matched by DOI or normalized title
 bib = open(ARGS.bib, encoding='utf-8').read()
 def bibfield(body, k):
     m = re.search(k + r'\s*=\s*[{"](.*?)[}"]\s*,?\s*\n', body, re.S | re.I)
@@ -110,7 +110,7 @@ for r in csv.DictReader(open(ALIGN)):
     for k in r['BibTeX Key(s)'].split(';'):
         k = k.strip(); b = ents.get(k, '')
         retained.append(dict(row=r['#'], key=k, title=bibfield(b, 'title'), doi=doi_of(bibfield(b, 'doi')), year=bibfield(b, 'year')))
-# match on DOI, exact normalised title, or the first 60 characters of the normalised title (subtitles differ)
+# match on DOI, exact normalized title, or the first 60 characters of the normalized title (subtitles differ)
 key_of = {}
 for i, g in enumerate(groups):
     dois = {x['doi'] for x in g if x['doi']}; nts = {norm(x['title']) for x in g}

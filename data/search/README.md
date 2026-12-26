@@ -3,7 +3,7 @@
 This folder records the literature search behind the 41 security studies of the paper's synthesis (supplement, *Review protocol*).
 The 41 studies were selected by the first author for their relevance to GNSS-independent, space-based multilateration surveillance,
 from an earlier search that was not logged, together with studies from other conferences and sources and studies reached by snowballing.
-The search was therefore re-run on 21 November 2026 and logged here. The re-run checks coverage; it is not the origin of the 41. Besides the database searches, candidate studies were collected manually through Google Scholar and from reference lists; the 18 retained studies that the four databases did not return come from this manual collection or fall outside the search strings (before 2014, grey literature, or other domains).
+The search was therefore re-run on 21 November 2026 and logged here. The re-run checks coverage; it is not the origin of the 41. Besides the database searches, candidate studies were collected manually through Google Scholar and from reference lists; the 18 retained studies that the four databases did not return come from this manual collection or fall outside the search strings (before 2014, gray literature, or other domains).
 
 | File | Content |
 |---|---|
@@ -15,15 +15,15 @@ The search was therefore re-run on 21 November 2026 and logged here. The re-run 
 ## Numbers
 
 3,524 records were retrieved (IEEE Xplore 1,219, ACM Digital Library 234, arXiv 220, Scopus 1,851); removing 1,047 duplicates
-(same DOI, otherwise same normalised title with years at most one apart) leaves 2,477 unique records. The re-run retrieves 23 of the 41
+(same DOI, otherwise same normalized title with years at most one apart) leaves 2,477 unique records. The re-run retrieves 23 of the 41
 studies (24 of the 45 bibliography entries behind them). Of the 18 not retrieved, 3 were published before 2014, 5 are talks, white papers, a thesis or a code
 repository that the databases do not index, 7 concern GNSS spoofing, ACARS, CPDLC, LDACS, aeronautical-communication security or ILS and VOR, which the
 strings do not name, and 3 were not retrieved by the strings (the reason is not established).
 
 ## What is not here
 
-* **The raw exports** (Scopus and IEEE CSV, ACM BibTeX, arXiv Atom XML) are not redistributed, because of the databases' licences. `search_log.csv` gives the strings and dates, so the search can be repeated; the result will differ as the databases grow.
-* **Screening counts.** The selection of the 41 was a judgement of relevance by one reviewer (title, abstract, then full text), not a sequence of rule-based exclusions, so no counts of records excluded at each step are reported. This is a limitation of the review.
+* **The raw exports** (Scopus and IEEE CSV, ACM BibTeX, arXiv Atom XML) are not redistributed, because of the databases' licenses. `search_log.csv` gives the strings and dates, so the search can be repeated; the result will differ as the databases grow.
+* **Screening counts.** The selection of the 41 was a judgment of relevance by one reviewer (title, abstract, then full text), not a sequence of rule-based exclusions, so no counts of records excluded at each step are reported. This is a limitation of the review.
 
 ## Rebuilding
 
