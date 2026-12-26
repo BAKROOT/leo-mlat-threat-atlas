@@ -1,8 +1,8 @@
 # LLM review panel
 
-Four language models from four vendors review the 55-threat catalogue **blind**: they never see the authors' categories, goals,
-tiers, evidence levels or scores. The panel is the first stage of the catalogue's validation: it tests whether the classification and the scores can be
-reproduced by readers who did not write them, shows where readers disagree, and checks whether the catalogue misses threats that
+Four language models from four vendors review the 55-threat catalog **blind**: they never see the authors' categories, goals,
+tiers, evidence levels or scores. The panel is the first stage of the catalog's validation: it tests whether the classification and the scores can be
+reproduced by readers who did not write them, shows where readers disagree, and checks whether the catalog misses threats that
 models expect. The co-authors have since checked all 55 threats (December 2026); no score changed. The raters are language models, not domain experts.
 Paper section: *Consistency Review by a Multi-Vendor Panel of Language Models* (Section 4.10).
 
@@ -33,7 +33,7 @@ Full protocol: [../docs/PANEL_PROTOCOL.md](../docs/PANEL_PROTOCOL.md). Model ver
 | `retest/` | the second run of prompt B3 for ChatGPT (test-retest); not part of the main panel |
 | `sensitivity/chatgpt_small_parts/` | ChatGPT's first session: the full B1 prompt was blocked, so B1 to B4 were sent as 14 small parts. Prompts, replies and the analysis with these replies in the ChatGPT seat. Superseded as the main panel, kept as a sensitivity check |
 | `sensitivity/gemini_flash_lite/` | the first Gemini run (Gemini Flash-Lite, signed out): thin output, kept as a sensitivity check |
-| `completeness/` | `elicitation_mapping_manual.csv`: the 143 threats listed in Prompt A mapped to the catalogue (C matches, P related, N no counterpart); `named.json`; `build_elicitation_mapping.py` |
+| `completeness/` | `elicitation_mapping_manual.csv`: the 143 threats listed in Prompt A mapped to the catalog (C matches, P related, N no counterpart); `named.json`; `build_elicitation_mapping.py` |
 | `figures/` | `fig1.py` to `fig4.py`, `fig_agree.py`, `common.py`; output in `figures/out/` (PDF and PNG) |
 | `tools/` | `make_prompts_round1.py` and `prompt_blocks.py` (rebuild the prompts), `validate_merge.py` (validate, merge, per-threat tags), `agreement.py` (Krippendorff's alpha and Kendall's W), `retest.py` |
 
@@ -61,4 +61,4 @@ remove `chatgpt__B1`..`chatgpt__B4`, add the files of `sensitivity/chatgpt_small
 3. `python tools/validate_merge.py`: it checks every JSON, prints a coverage table and writes ready-to-paste repair prompts for files that fail.
 4. `python tools/agreement.py`: agreement with the new model in the panel.
 
-**Do not paste the catalogue workbook, or anything from it, into a chat before the blind runs are done**: it is the answer key.
+**Do not paste the catalog workbook, or anything from it, into a chat before the blind runs are done**: it is the answer key.
