@@ -1,5 +1,5 @@
 """Asset dependency graph: edge register with provenance, reach statistics, and edge-set sensitivity.
-Inputs: SATERA_Extended_Threat_Catalogue.xlsx (sheets 'Asset Connections', 'Threat Propagation').
+Inputs: data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx (sheets 'Asset Connections', 'Threat Propagation').
 Outputs: graph_edges.csv, graph_results.json
 Reach: radius = number of other assets reachable; fan-in = number from which reachable;
 rho_det / rho_root = least number of layer boundaries crossed (each edge counts |layer difference|)
@@ -99,7 +99,7 @@ CONFIGS={
 }
 res={k:stats(f(E),k) for k,f in CONFIGS.items()}
 # Variant: split A4.7 into operators (A4.7a) and suppliers (A4.7b)
-# operators administer the two hosts (A3.7 platform, A4.8 operations centre); suppliers supply software/updates: they reach the platform (A3.7) and the
+# operators administer the two hosts (A3.7 platform, A4.8 operations center); suppliers supply software/updates: they reach the platform (A3.7) and the
 # configuration/update system (A4.4) and the bus software (A1.6 via updates) but do not administer A4.8. (sensitivity reading, not in the register)
 def split_variant():
     global A,layer,names,T,main
@@ -114,32 +114,32 @@ def split_variant():
 res['V1 split A4.7']=split_variant()
 # edge register with provenance
 PROV={
-('A1.1','A1.3','data'):('3.1.3 stage 2','stated'),
-('A1.3','A1.4','data'):('3.1.3 stage 2','stated'),
-('A1.4','A2.1','data'):('3.1.3 stage 2','stated'),
-('A1.2','A1.5','timing'):('3.1.3 stage 2; Leonardi2026SyncIntegrity (GNSS disciplines the clock)','stated'),
-('A1.5','A1.4','data'):('3.1.3 stage 2 (stamps against the onboard clock)','stated'),
-('A1.5','A3.2','timing'):('Timing dependency, 3.1.3 (A3.2 consumes it)','stated'),
-('A2.3','A1.5','timing'):('3.1.3 stage 2 (PTP over ISLs disciplines the clock)','stated'),
-('A3.2','A3.3','timing'):('Timing dependency, 3.1.3 (database into solver)','stated'),
-('A4.1','A2.3','timing'):('Reading S2: synchronisation policy governs the PTP exchange; not stated in 3.1.3','inferred'),
-('A1.6','A1.4','hosting'):('Reading S1: bus hosts the payload processor; not stated in 3.1.3','inferred'),
-('A1.6','A1.5','hosting'):('Reading S1: bus hosts the onboard clock; not stated in 3.1.3','inferred'),
-('A2.5','A1.6','control'):('3.1.3 path (c): telecommands reach the satellites through A2.5 and the bus A1.6','stated'),
-('A4.1','A2.5','control'):('3.1.3 path (c): synchronisation policy via telecommand channel','stated'),
-('A4.3','A2.5','control'):('3.1.3 path (c): keys via telecommand channel','stated'),
-('A4.4','A2.5','control'):('3.1.3 path (c): commands and updates via telecommand channel','stated'),
-('A4.2','A3.2','control'):('3.1.3 path (a): orbit determination supplies ephemerides to the database','stated'),
-('A4.4','A3.4','control'):('3.1.3 path (b): configuration system sets the integrity-monitor thresholds','stated'),
-('A4.7','A3.7','hosting'):('Hosting: personnel and suppliers administer the central processing platform','author reading (TB0 organisational interface)'),
-('A4.7','A4.8','hosting'):('Hosting: personnel and suppliers administer the operations centre','author reading (TB0 organisational interface)'),
+('A1.1','A1.3','data'):('3.1.2 stage 2','stated'),
+('A1.3','A1.4','data'):('3.1.2 stage 2','stated'),
+('A1.4','A2.1','data'):('3.1.2 stage 2','stated'),
+('A1.2','A1.5','timing'):('3.1.2 stage 2; Leonardi2026SyncIntegrity (GNSS disciplines the clock)','stated'),
+('A1.5','A1.4','data'):('3.1.2 stage 2 (stamps against the onboard clock)','stated'),
+('A1.5','A3.2','timing'):('Timing dependency, 3.1.2 (A3.2 consumes it)','stated'),
+('A2.3','A1.5','timing'):('3.1.2 stage 2 (PTP over ISLs disciplines the clock)','stated'),
+('A3.2','A3.3','timing'):('Timing dependency, 3.1.2 (database into solver)','stated'),
+('A4.1','A2.3','timing'):('Reading S2: synchronization policy governs the PTP exchange; not stated in 3.1.2','inferred'),
+('A1.6','A1.4','hosting'):('Reading S1: bus hosts the payload processor; not stated in 3.1.2','inferred'),
+('A1.6','A1.5','hosting'):('Reading S1: bus hosts the onboard clock; not stated in 3.1.2','inferred'),
+('A2.5','A1.6','control'):('3.1.2 path (c): telecommands reach the satellites through A2.5 and the bus A1.6','stated'),
+('A4.1','A2.5','control'):('3.1.2 path (c): synchronization policy via telecommand channel','stated'),
+('A4.3','A2.5','control'):('3.1.2 path (c): keys via telecommand channel','stated'),
+('A4.4','A2.5','control'):('3.1.2 path (c): commands and updates via telecommand channel','stated'),
+('A4.2','A3.2','control'):('3.1.2 path (a): orbit determination supplies ephemerides to the database','stated'),
+('A4.4','A3.4','control'):('3.1.2 path (b): configuration system sets the integrity-monitor thresholds','stated'),
+('A4.7','A3.7','hosting'):('Hosting: personnel and suppliers administer the central processing platform','author reading (TB0 organizational interface)'),
+('A4.7','A4.8','hosting'):('Hosting: personnel and suppliers administer the operations center','author reading (TB0 organizational interface)'),
 }
 for a in ['A3.1','A3.2','A3.3','A3.4','A3.5','A3.6']: PROV[('A3.7',a,'hosting')]=('Hosting: the central processing platform runs the L3 software assets','stated (asset register: A3.7 hosting asset)')
-for a in ['A4.1','A4.2','A4.3','A4.4']: PROV[('A4.8',a,'hosting')]=('Hosting: the operations centre runs the governance assets','stated (asset register: A4.8 hosting asset)')
+for a in ['A4.1','A4.2','A4.3','A4.4']: PROV[('A4.8',a,'hosting')]=('Hosting: the operations center runs the governance assets','stated (asset register: A4.8 hosting asset)')
 # remaining data edges (stage list)
 for e in E:
     if e[2]=='data' and (e[0],e[1],e[2]) not in PROV:
-        PROV[e]=('3.1.3 stages 2-7 of the end-to-end flow','stated')
+        PROV[e]=('3.1.2 stages 2-7 of the end-to-end flow','stated')
 rows=[]
 for e in sorted(E,key=lambda x:(x[2],x[0],x[1])):
     p=PROV.get(e,('',''))
