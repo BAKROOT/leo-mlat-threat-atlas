@@ -1,4 +1,4 @@
-id,title,field,tag,catalogue,panel,spread
+id,title,field,tag,catalog,panel,spread
 T1.01,Forged ADS-B injection,A,split,2,2.0,2.0
 T1.01,Forged ADS-B injection,Di_weak,split,3,4.5,1.25
 T1.02,Replay of recorded ADS-B,R,split,4,3.5,1.12
@@ -8,7 +8,7 @@ T1.03,False position from the true location,evidence,split,E3,E1,0.5
 T1.03,False position from the true location,R,split,5,3.5,1.5
 T1.03,False position from the true location,Di_weak,panel_vs_catalogue,3,5.0,0.5
 T1.03,False position from the true location,goals,panel_vs_catalogue,Displacement;Deception,Deception,
-T1.05,Synchronised multi-emitter ghost target,A,split,2,2.0,2.0
+T1.05,Synchronized multi-emitter ghost target,A,split,2,2.0,2.0
 T1.07,Selective suppression of emissions,tier,split,T1c,T1c,0.5
 T1.07,Selective suppression of emissions,Di_strong,split,2,1.5,1.5
 T1.07,Selective suppression of emissions,Di_weak,split,2,1.5,1.5
@@ -104,9 +104,9 @@ T3.12,CPS platform compromise,evidence,split,E2,E0,0.5
 T3.12,CPS platform compromise,R,split,4,2.0,2.25
 T3.12,CPS platform compromise,Di_strong,split,4,4.5,1.25
 T3.12,CPS platform compromise,goals,panel_vs_catalogue,Displacement;Denial;Deception,Displacement;Denial;Deception;Disclosure,
-T4.01,Synchronisation-policy tampering,stride_primary,split,T,T,0.5
-T4.01,Synchronisation-policy tampering,evidence,split,P,E0,0.5
-T4.01,Synchronisation-policy tampering,goals,panel_vs_catalogue,Displacement,Displacement;Deception,
+T4.01,Synchronization-policy tampering,stride_primary,split,T,T,0.5
+T4.01,Synchronization-policy tampering,evidence,split,P,E0,0.5
+T4.01,Synchronization-policy tampering,goals,panel_vs_catalogue,Displacement,Displacement;Deception,
 T4.02,Falsified ephemerides,evidence,split,P,E0,0.5
 T4.02,Falsified ephemerides,goals,split,Displacement,Displacement,
 T4.03,Stale ephemeris,evidence,split,P,E0,0.5
@@ -129,9 +129,9 @@ T4.09,Interruption of delivery to ATM,Di_weak,split,4,3.5,1.25
 T4.10,Output and interface deception,A,panel_vs_catalogue,5,2.0,0.25
 T4.10,Output and interface deception,goals,split,Deception,Deception,
 T4.11,Disclosure of ephemerides and coverage,goals,panel_vs_catalogue,Disclosure,,
-T4.12,Insider misuse of authorised access,evidence,split,E2,E1,0.5
-T4.12,Insider misuse of authorised access,validity,split,valid,valid,0.5
-T4.12,Insider misuse of authorised access,goals,panel_vs_catalogue,Displacement;Denial;Disclosure,Displacement;Deception;Disclosure,
+T4.12,Insider misuse of authorized access,evidence,split,E2,E1,0.5
+T4.12,Insider misuse of authorized access,validity,split,valid,valid,0.5
+T4.12,Insider misuse of authorized access,goals,panel_vs_catalogue,Displacement;Denial;Disclosure,Displacement;Deception;Disclosure,
 T4.13,Supply-chain compromise,tier,split,T3,T3,0.5
 T4.13,Supply-chain compromise,R,split,1,1.5,1.25
 T4.13,Supply-chain compromise,goals,panel_vs_catalogue,Displacement;Deception,Displacement;Denial;Deception,
