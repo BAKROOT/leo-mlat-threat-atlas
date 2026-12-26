@@ -31,7 +31,7 @@ def opened(g, hii, n):
 
 rows = geom(10, 20, 1, 0.0); acc = []
 for _, E, N in rows:
-    if len(E) >= 3: g, hii = raim.analyse(E, N); acc.append(opened(g, hii, len(E)))
+    if len(E) >= 3: g, hii = raim.analyze(E, N); acc.append(opened(g, hii, len(E)))
 nom = np.mean(acc, 0); rng = np.random.default_rng(7); sel = rng.permutation(len(rows))[:1200]; drop = {}
 for m in (6, 4, 3):
     acc = []
@@ -40,7 +40,7 @@ for m in (6, 4, 3):
         if len(E) < m: continue
         best = np.zeros((len(LIMITS), len(SIG) + 1), bool)
         for _ in range(400):
-            c = rng.choice(len(E), m, replace=False); g, hii = raim.analyse(E[c], N[c]); best |= opened(g, hii, m)
+            c = rng.choice(len(E), m, replace=False); g, hii = raim.analyze(E[c], N[c]); best |= opened(g, hii, m)
         acc.append(best)
     drop[m] = np.mean(acc, 0)
 for a, lim in enumerate(LIMITS):

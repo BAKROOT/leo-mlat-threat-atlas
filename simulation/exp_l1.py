@@ -1,6 +1,6 @@
 """E2. The L1 side of the stealth window: how large a clock bias can an attacker induce without tripping the clock checks?
 
-ASSUMED reconstruction of an onboard clock filter of the kind described by the SATERA synchronisation study (an EKF
+ASSUMED reconstruction of an onboard clock filter of the kind described by the SATERA synchronization study (an EKF
 fusing GNSS and PTP time with three kinds of check: innovation consistency, measurement compliance, GNSS/PTP
 disruption). Its parameters are NOT published; the values below are assumptions and are varied.
 

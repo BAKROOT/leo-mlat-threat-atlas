@@ -20,7 +20,7 @@ def sample_geom(m_keep=None):
         t = rng.uniform(0, T_ORB); lat = np.radians(rng.uniform(-80, 80)); lon = rng.uniform(-np.pi, np.pi)
         p = llh_to_xyz(lat, lon); sp = sat_pos(c, t); v = visible(sp, p)
         if len(v) < 4: continue
-        if m_keep:   # adversary keeps the m-subset that maximises the best gain (best of 200 random subsets)
+        if m_keep:   # adversary keeps the m-subset that maximizes the best gain (best of 200 random subsets)
             best, bg = None, 0
             for _ in range(200):
                 sub = rng.choice(v, m_keep, replace=False)

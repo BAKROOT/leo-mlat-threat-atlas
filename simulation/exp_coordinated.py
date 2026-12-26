@@ -1,11 +1,11 @@
 """E5. Coordinated biases that mimic a consistent position (assumed model of sim_core.py, variant A, sigma = 30 m).
 
 exp_chain.py biases one satellite. Here several inputs are biased together so that they agree on a position displaced by
-DISP metres; the bound of geometry/coordinated.py says that no residual test can see such a set. Cases:
+DISP meters; the bound of geometry/coordinated.py says that no residual test can see such a set. Cases:
   observables, all       T2.01 on every report of the target;
   observables, all but 2 T2.01 on all but two reports (the displacement then lies along the one direction that the two
                          honest reports leave free);
-  ephemeris              T3.03 or T4.02: the stored orbits of all satellites are rotated together about the Earth's centre;
+  ephemeris              T3.03 or T4.02: the stored orbits of all satellites are rotated together about the Earth's center;
   single satellite       T2.01 or T3.03 on one satellite with the bias that would give the same displacement, for comparison.
 Layers: L3 residual test (P_FA 1e-3), D1 (protection level above 350 m), cross-check |MLAT - ADS-B| at 500 m and 1852 m.
 Shares are over epochs, one every 5 s of 10-min flights. The standard error is taken over flights.

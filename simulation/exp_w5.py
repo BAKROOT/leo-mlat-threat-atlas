@@ -1,11 +1,11 @@
 """E4. Assumption W5: what if the central solver also estimates a clock offset per satellite?
 
-Sonnleitner and Hobiger (NAVIGATION 72(3), 2025) estimate the relative clock offsets of unsynchronised receivers jointly
+Sonnleitner and Hobiger (NAVIGATION 72(3), 2025) estimate the relative clock offsets of unsynchronized receivers jointly
 with the aircraft states. Here the same idea is applied per epoch to a region with many aircraft: unknowns are
 (east, north, c*t_emit) of every aircraft and one clock offset per satellite in view, the clock offsets carry a random-walk
-prior from the previous epoch (process noise q per second), and the linearised least squares is solved every second.
+prior from the previous epoch (process noise q per second), and the linearized least squares is solved every second.
 A step eps is put on the clock of one satellite at t = 60 s. The per-aircraft solver of the paper (W5: timestamps taken as
-synchronised) is run on the same data for comparison. Displacement = distance between the solutions with and without
+synchronized) is run on the same data for comparison. Displacement = distance between the solutions with and without
 the step (same noise).  Variant A, 40 aircraft in a 3000 km x 3000 km box at 35 deg N, sigma = 30 m, 600 s.
 Output: results_w5.json
 """
@@ -54,7 +54,7 @@ def run(eps, q, sstar_rank=0):
         for s in sats:
             clk_prior[s] = (x1[col[s]], cov[col[s], col[s]]); clk_prior[('nb', s)] = (x0[col[s]], cov[col[s], col[s]])
         dj = [np.hypot(*(x1[3 * a:3 * a + 2] - x0[3 * a:3 * a + 2])) for a in range(NA)]
-        # per-aircraft solution (W5): clocks taken as synchronised
+        # per-aircraft solution (W5): clocks taken as synchronized
         dw = []
         for a, (p, v) in enumerate(zip(ac, vis)):
             G = geo(sp, p, v); K = np.linalg.pinv(G)

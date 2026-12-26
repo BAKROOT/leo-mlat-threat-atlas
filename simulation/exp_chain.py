@@ -1,4 +1,4 @@
-"""E3. End-to-end attack chains over time, with the L3 monitor, the ADS-B cross-check and two candidate defences.
+"""E3. End-to-end attack chains over time, with the L3 monitor, the ADS-B cross-check and two candidate defenses.
 
 Assumed model (see sim_core.py): variant A (10 x 20, 0 deg), aircraft en route at 10 km and 250 m/s on random headings,
 one report per satellite in view per second, range error sigma = 30 m, residual clock error of every satellite
@@ -16,9 +16,9 @@ dominant):
 Detection layers:
   L3 residual   : chi-square test, P_FA 1e-3 per solution;
   cross-check   : |MLAT - ADS-B| > T_x with T_x = 500 m or 1852 m (1 NM); not available for a target without ADS-B;
-  D1 (defence)  : protection-level alarm, integrity flagged unavailable when HPL > e_req (P_MD 1e-3);
-  D2 (defence)  : dropped-report monitor: over the last 10 s, the number of missing reports of satellites in view
-                  exceeds the binomial (1 - 1e-4) quantile of a nominal random loss of 5 per cent.
+  D1 (defense)  : protection-level alarm, integrity flagged unavailable when HPL > e_req (P_MD 1e-3);
+  D2 (defense)  : dropped-report monitor: over the last 10 s, the number of missing reports of satellites in view
+                  exceeds the binomial (1 - 1e-4) quantile of a nominal random loss of 5 percent.
 Output: results_chain.json; one row per scenario with the share of epochs in which the error exceeds 350 m and no
 layer flags it, layer by layer, and the share in which the displacement caused by the attack itself (against the same
 noise without the injected bias) exceeds 350 m undetected.

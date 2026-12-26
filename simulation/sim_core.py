@@ -8,7 +8,7 @@ Everything here is an ASSUMED model, not the SATERA implementation (which is not
   * solver         : Gauss-Newton least squares on (east, north, c*t_emit) at the known aircraft altitude;
   * L3 monitor     : chi-square residual test, P_FA (RAIM, Brown 1992), plus protection level for P_MD;
   * cross-check    : distance between the MLAT position and the aircraft's broadcast ADS-B position.
-All lengths in metres, times in seconds.
+All lengths in meters, times in seconds.
 """
 import numpy as np
 from scipy.stats import chi2, ncx2
