@@ -44,7 +44,7 @@ def lam_det(dof, k=1.0):
         _lam[key] = brentq(lambda l: ncx2.cdf(T2, dof, l) - P_MD, 1e-6, 1e5)
     return _lam[key]
 
-def analyse(E, N):
+def analyze(E, N):
     G = np.column_stack([-E, -N, np.ones(len(E))]); K = np.linalg.pinv(G)
     g = np.sqrt((K[:2] ** 2).sum(0)); hii = np.clip(np.diag(G @ K), 0, 1)
     return g, hii
@@ -64,7 +64,7 @@ def window(g, hii, n, sigma, k=1.0, eps_l1=EPS_L1):
 VARIANTS = {'A 10x20, 0deg': (10, 20, 1, 0.0), 'B 10x20, 5deg': (10, 20, 1, 5.0),
             'C 20x10, 0deg': (20, 10, 1, 0.0), 'D 8x25, 0deg': (8, 25, 1, 0.0)}
 
-def summarise(recs):
+def summarize(recs):
     gmax = np.array([r[1].max() for r in recs]); hd = np.array([np.sqrt((r[1] ** 2).sum()) for r in recs])
     d = {'samples': len(recs), 'n_med': float(np.median([r[0] for r in recs])),
          'hdop_med': float(np.median(hd)), 'hdop_p99': float(np.percentile(hd, 99)),
@@ -88,8 +88,8 @@ def main():
         recs = []
         for l, E, N in geom(P, S, F, m):
             if len(E) >= 3:
-                g, hii = analyse(E, N); recs.append((len(E), g, hii))
-        res[name] = summarise(recs)
+                g, hii = analyze(E, N); recs.append((len(E), g, hii))
+        res[name] = summarize(recs)
         print(name, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res[name].items() if not isinstance(v, dict)})
         print('   ', {k: {kk: round(vv, 3) for kk, vv in v.items()} for k, v in res[name].items() if isinstance(v, dict) and k.endswith('k1')})
 
@@ -104,7 +104,7 @@ def main():
             tot += 1; best = {s: {k: [False, False] for k in KS} for s in SIGMAS}; gbest = 0; hbest = 0
             for _ in range(400):
                 c = rng.choice(n, mkeep, replace=False)
-                g, hii = analyse(E[c], N[c]); gbest = max(gbest, g.max()); hbest = max(hbest, float(np.sqrt((g ** 2).sum())))
+                g, hii = analyze(E[c], N[c]); gbest = max(gbest, g.max()); hbest = max(hbest, float(np.sqrt((g ** 2).sum())))
                 for s in SIGMAS:
                     for k in KS:
                         a, b, _ = window(g, hii, mkeep, s, k)

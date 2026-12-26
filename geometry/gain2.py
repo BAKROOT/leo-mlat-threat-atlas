@@ -2,7 +2,7 @@
 (2) actual horizontal error (sigma*HDOP, and 30 m bias * g_i) under report dropping to m satellites (adversarial worst case over random m-subsets)."""
 import numpy as np, json
 from hdop2 import geom
-from gain import analyse, EREQ, STEP
+from gain import analyze, EREQ, STEP
 rng=np.random.default_rng(7)
 rows=geom(10,20,1,0.0)
 out={}
@@ -11,7 +11,7 @@ idx=[i for i in rng.permutation(len(rows)) if len(rows[i][1])>=5][:40]
 dev_noise=[];dev_bias=[]
 for i in idx:
     l,E,N=rows[i]; n=len(E); G=np.column_stack([-E,-N,np.ones(n)]); K=np.linalg.pinv(G)
-    g,hii=analyse(E,N); hd=np.sqrt((g**2).sum())
+    g,hii=analyze(E,N); hd=np.sqrt((g**2).sum())
     sig=30.0; Z=rng.normal(0,sig,(4000,n)); est=Z@K.T
     rms=np.sqrt((est[:,0]**2+est[:,1]**2).mean())
     dev_noise.append(rms/(sig*hd)-1)
@@ -34,7 +34,7 @@ for m in (3,4,6):
         for _ in range(400):
             c=rng.choice(n,m,replace=False)
             try:
-                g,hii=analyse(E[c],N[c])
+                g,hii=analyze(E[c],N[c])
             except Exception: continue
             h=np.sqrt((g**2).sum())
             worstH=max(worstH,h); worstG=max(worstG,g.max())

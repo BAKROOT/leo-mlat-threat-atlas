@@ -2,11 +2,11 @@
 import numpy as np, json
 from scipy.stats import chi2
 from hdop2 import geom
-from gain import analyse, EREQ
+from gain import analyze, EREQ
 out={}
 for name,(P,S,F,m) in {'A 10x20, 0deg':(10,20,1,0.0),'B 10x20, 5deg':(10,20,1,5.0),'D 8x25, 0deg':(8,25,1,0.0)}.items():
     rows=[r for r in geom(P,S,F,m) if len(r[1])>=3]
-    recs=[(len(r[1]),)+analyse(r[1],r[2]) for r in rows]
+    recs=[(len(r[1]),)+analyze(r[1],r[2]) for r in rows]
     d={}
     for sig in (10.0,30.0,100.0):
         for k in (1.0,2.0,4.0):

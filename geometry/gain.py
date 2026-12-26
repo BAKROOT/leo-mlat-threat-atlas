@@ -9,7 +9,7 @@ from hdop2 import geom
 EREQ=350.0; STEP=30.0   # m; the covert 100 ns step is ~30 m
 SIG=(10.0,30.0,100.0); PFA=1e-3
 cfgs={'A 10x20, 0deg':(10,20,1,0.0),'B 10x20, 5deg':(10,20,1,5.0),'C 20x10, 0deg':(20,10,1,0.0),'D 8x25, 0deg':(8,25,1,0.0)}
-def analyse(E,N):
+def analyze(E,N):
     G=np.column_stack([-E,-N,np.ones(len(E))]); K=np.linalg.pinv(G)
     g=np.sqrt((K[:2]**2).sum(0)); H=G@K; hii=np.clip(np.diag(H),0,1)
     return g,hii
@@ -20,7 +20,7 @@ for name,(P,S,F,m) in cfgs.items():
     for l,E,N in rows:
         n=len(E)
         if n<3: continue
-        g,hii=analyse(E,N); recs.append((n,g,hii))
+        g,hii=analyze(E,N); recs.append((n,g,hii))
     ok=len(recs)
     gmax=np.array([r[1].max() for r in recs]); hdop=np.array([np.sqrt((r[1]**2).sum()) for r in recs])
     nn=np.array([r[0] for r in recs])
