@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Recompute, from the workbook and without using its Excel formulas, the figures that the paper states
-about the catalogue and the atlas, and re-derive every PA-DREAD score from the rubric.
+about the catalog and the atlas, and re-derive every PA-DREAD score from the rubric.
 
 Usage (from the repository root):   python scripts/check_paper_counts.py
 Exit code 0 when every check passes, 1 otherwise.  Requires pandas, openpyxl.
 
 Three groups of checks
-  A. Counts stated in the paper (size of the catalogue, threats per layer, STRIDE-tau categories, postulated
+  A. Counts stated in the paper (size of the catalog, threats per layer, STRIDE-tau categories, postulated
      threats, bands, size of the atlas, share of sources that cross a layer).
   B. Scores: R from the evidence level (minus one level when the evidence is from an analogue system only),
      E from the adversary tier, D from the goals and the affected users, S = D+R+E+A+Di and the band from S,
@@ -30,13 +30,13 @@ def check(group, name, got, want):
     results.append((ok, group, name, got, want))
 
 def main():
-    cat = pd.read_excel(CAT, sheet_name="Catalogue", header=3)
+    cat = pd.read_excel(CAT, sheet_name="Catalog", header=3)
     cat = cat[cat["ID"].astype(str).str.match(r"T\d\.\d+$")].copy()
     atl = pd.read_excel(CAT, sheet_name="Threat Atlas", header=4)
     atl = atl[pd.to_numeric(atl["#"], errors="coerce").notna()].copy()
 
     # ---- A. counts stated in the paper
-    check("A", "threats in the catalogue", len(cat), 55)
+    check("A", "threats in the catalog", len(cat), 55)
     for layer, n in zip(["L1", "L2", "L3", "L4"], [16, 12, 12, 15]):
         check("A", f"threats at {layer}", int((cat["Layer"] == layer).sum()), n)
     stride = cat["STRIDE-tau primary"].value_counts().to_dict()

@@ -5,7 +5,7 @@ version-controlled without Excel. Values are the cached values stored in the wor
 evaluated). The workbook stays the master copy; the CSV files are a snapshot.
 
 Usage (from the repository root):   python scripts/export_csv.py
-Writes data/catalogue/csv/*.csv (catalogue sheets) and data/atlas/csv/*.csv (atlas sheets of the same workbook)
+Writes data/catalogue/csv/*.csv (catalog sheets) and data/atlas/csv/*.csv (atlas sheets of the same workbook)
 """
 import csv, os, sys
 import openpyxl
@@ -15,7 +15,7 @@ WORKBOOK = "data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx"
 JOBS = [
     # (output folder, [(sheet, header row (1-based) or None for a raw dump, output name)])
     ("data/catalogue/csv", [
-        ("Catalogue", 4, "catalogue_55_threats"), ("Binding", 4, "threat_x_atlas_source_binding"),
+        ("Catalog", 4, "catalogue_55_threats"), ("Binding", 4, "threat_x_atlas_source_binding"),
         ("Assets", 4, "asset_register_27"), ("SATERA", 4, "satera_17_entries"),
         ("Checks", 4, "paper_statistics_checks"), ("CVE Register", 4, "cve_register_57"),
         ("Worked", 4, "worked_example"), ("Review", 4, "review_of_earlier_workbook"),
@@ -26,7 +26,7 @@ JOBS = [
         # sheets added in workbook v2.0
         ("Geometry Gains", None, "geometry_gains_raw"), ("Direct vs Enabled", None, "direct_vs_enabled_raw"),
     ]),
-    # the atlas sheets; the atlas CVE Register and Mitigations are the catalogue sheets of the same name
+    # the atlas sheets; the atlas CVE Register and Mitigations are the catalog sheets of the same name
     ("data/atlas/csv", [
         ("Threat Atlas", 5, "atlas_78_sources"),  # Asset Evidence is merged into Assets (columns Q to S) since v1.9
         ("Paper Alignment", 4, "paper_alignment"),

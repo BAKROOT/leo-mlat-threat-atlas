@@ -4,7 +4,7 @@ Usage (from the repository root):   python scripts/anchor_checks.py        Requi
  2. Exploitability of every T3 attack (2) scored as T2 (3)."""
 import openpyxl, numpy as np
 from scipy.stats import spearmanr
-ws = openpyxl.load_workbook('data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx', data_only=True)['Catalogue']
+ws = openpyxl.load_workbook('data/catalogue/LEO_MLAT_Threat_Catalogue_v2_0.xlsx', data_only=True)['Catalog']
 rows = list(ws.iter_rows(min_row=4, values_only=True)); ix = {h: i for i, h in enumerate(rows[0]) if h}
 R = [r for r in rows[1:] if r[0] and str(r[0]).startswith('T') and r[ix['D']] is not None]
 col = lambda k: np.array([float(r[ix[k]]) for r in R]); ids = np.array([r[0] for r in R])

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Cross-layer reach per asset, read from the 'Assets' sheet of the catalogue workbook.
+Cross-layer reach per asset, read from the 'Assets' sheet of the catalog workbook.
 
 For each of the 27 assets the sheet lists the layers and assets that an effect starting at that asset can reach
 along the data, timing, control and hosting dependencies of the paper (assets reached only through the two inferred
 dependencies S1 and S2 carry a dagger). This script parses those lists and writes data/derived/asset_reach.csv:
 number of other assets reached, number of layers reached, number reached only through S1/S2, boundaries to the
-first check and to the ATM, and the number of catalogue threats against the asset.
+first check and to the ATM, and the number of catalog threats against the asset.
 
 It then tests one statement of the paper (Section 5.6, finding F2): the operator and supplier asset A4.7, the
 mission-operations asset A4.8 and the control assets reach 16 to 23 of the other 26 assets and have 2 to 4 threats
