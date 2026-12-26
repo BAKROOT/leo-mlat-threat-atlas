@@ -1,5 +1,5 @@
 import pandas as pd, json
-# k -> (class, [catalogue ids]) ; C = covered, P = partly covered (related, narrower or different), N = not in catalogue
+# k -> (class, [catalog ids]) ; C = covered, P = partly covered (related, narrower or different), N = not in catalog
 M={0:('C','T1.11'),1:('C','T1.01'),2:('C','T3.02'),3:('C','T3.12'),4:('C','T4.06'),5:('C','T4.02'),6:('C','T3.06'),7:('C','T2.01'),8:('C','T2.11'),9:('C','T4.04'),
 10:('C','T1.05'),11:('C','T1.10'),12:('C','T2.06'),13:('C','T1.14'),14:('C','T1.04'),15:('C','T1.13'),16:('C','T1.15'),17:('P','T2.03'),18:('C','T3.01'),19:('C','T3.04'),
 20:('N',''),21:('N',''),22:('C','T3.03'),23:('C','T3.09'),24:('C','T3.05'),25:('C','T4.01'),26:('C','T4.02'),27:('C','T4.15'),28:('C','T4.11'),29:('C','T4.12'),
@@ -27,7 +27,7 @@ for m,g in list(e.groupby('model'))+[('all',e)]:
     c=set(g[g.map_class=='C'].catalogue_id); p=set(g[g.map_class=='P'].catalogue_id)
     res[m]=dict(n=len(g),C=int((g.map_class=='C').sum()),P=int((g.map_class=='P').sum()),N=int((g.map_class=='N').sum()),rec_C=len(c),rec_CP=len(c|p))
 print(pd.DataFrame(res).T)
-# how many models named each catalogue threat (C or P)
+# how many models named each catalog threat (C or P)
 named={i:sorted(set(e[(e.catalogue_id==i)&(e.map_class.isin(['C','P']))].model)) for i in ids}
 cnt=pd.Series({i:len(v) for i,v in named.items()})
 print('named by 0:',[i for i in ids if cnt[i]==0]); print('by 1:',[i for i in ids if cnt[i]==1]); print(cnt.value_counts().sort_index().to_dict())
