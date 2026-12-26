@@ -1,0 +1,102 @@
+{
+ "assumptions": {
+  "limits_m": [
+   185.2,
+   350.0,
+   926.0
+  ],
+  "eps_L1_m": 29.98,
+  "sigma_m": [
+   10.0,
+   30.0,
+   100.0
+  ],
+  "P_FA": 0.001,
+  "P_MD": 0.001
+ },
+ "window": {
+  "185.2 m": {
+   "gain_needed_by_the_clock_step": 6.18,
+   "clock_error_needed_all_in_view_m": 92.6,
+   "L3_open_nominal": {
+    "sigma 10 m": 0.017,
+    "sigma 30 m": 0.2994,
+    "sigma 100 m": 0.8241
+   },
+   "clock_route_open_nominal": 0.0,
+   "clock_route_open_after_T2.04": {
+    "6 reports": 0.1584,
+    "4 reports": 0.376,
+    "3 reports": 0.5958
+   }
+  },
+  "350 m": {
+   "gain_needed_by_the_clock_step": 11.67,
+   "clock_error_needed_all_in_view_m": 175.0,
+   "L3_open_nominal": {
+    "sigma 10 m": 0.0062,
+    "sigma 30 m": 0.0818,
+    "sigma 100 m": 0.6003
+   },
+   "clock_route_open_nominal": 0.0,
+   "clock_route_open_after_T2.04": {
+    "6 reports": 0.0374,
+    "4 reports": 0.325,
+    "3 reports": 0.5358
+   }
+  },
+  "926 m": {
+   "gain_needed_by_the_clock_step": 30.89,
+   "clock_error_needed_all_in_view_m": 463.0,
+   "L3_open_nominal": {
+    "sigma 10 m": 0.0062,
+    "sigma 30 m": 0.0062,
+    "sigma 100 m": 0.1512
+   },
+   "clock_route_open_nominal": 0.0,
+   "clock_route_open_after_T2.04": {
+    "6 reports": 0.0012,
+    "4 reports": 0.1692,
+    "3 reports": 0.4433
+   }
+  }
+ },
+ "coordinated": {
+  "185.2 m": {
+   "shift_m": 211.7,
+   "no_L3_alarm": 0.9988,
+   "displaced_and_no_L3_alarm": [
+    0.9243,
+    0.0043
+   ],
+   "and_no_D1_alarm": [
+    0.5428,
+    0.0433
+   ]
+  },
+  "350 m": {
+   "shift_m": 400.0,
+   "no_L3_alarm": 0.9988,
+   "displaced_and_no_L3_alarm": [
+    0.9932,
+    0.001
+   ],
+   "and_no_D1_alarm": [
+    0.9342,
+    0.0119
+   ]
+  },
+  "926 m": {
+   "shift_m": 1058.3,
+   "no_L3_alarm": 0.9988,
+   "displaced_and_no_L3_alarm": [
+    0.9988,
+    0.0004
+   ],
+   "and_no_D1_alarm": [
+    0.9986,
+    0.0004
+   ]
+  }
+ }
+}
