@@ -32,7 +32,7 @@ axr.set_ylim(len(rows)-0.5,-0.5); axr.set_xlim(0,55); axr.axis('off')
 for i in range(len(rows)):
     axr.text(0,i,f'{cnt[i,1]}',color=ORANGE,fontsize=6.6,va='center',ha='left',fontweight='bold'); axr.text(26,i,f'{cnt[i,2]}',color=VIOLET,fontsize=6.6,va='center',ha='left',fontweight='bold')
 fig.text(0.944,0.762,'$\\neq$cat.',fontsize=6,color=ORANGE,ha='left',va='bottom'); fig.text(0.9785,0.762,'split',fontsize=6,color=VIOLET,ha='left',va='bottom')
-h=[Patch(fc=cols[0],label='models and catalogue agree'),Patch(fc=cols[1],label='models agree, catalogue differs'),Patch(fc=cols[2],label='models split')]
+h=[Patch(fc=cols[0],label='models and catalog agree'),Patch(fc=cols[1],label='models agree, catalog differs'),Patch(fc=cols[2],label='models split')]
 h.append(Patch(fc='white',ec=GRID,label='not scored (enabler)'))
 fig.legend(handles=h,loc='lower left',bbox_to_anchor=(0.165,-0.005),ncol=4,frameon=False,fontsize=6.6,handlelength=1.2,handletextpad=0.4,columnspacing=1.2)
 fig.savefig('out/Fig_panel_disagreement.pdf'); fig.savefig('out/Fig_panel_disagreement.png',dpi=170)

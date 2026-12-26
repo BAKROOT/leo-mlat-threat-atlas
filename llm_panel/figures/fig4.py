@@ -45,9 +45,9 @@ for r,m in enumerate(order):
     axr.barh(r,c,color=BLUE,height=0.62); axr.barh(r,p,left=c,color='#a9c3ea',height=0.62); axr.barh(r,n,left=c+p,color=ORANGE,height=0.62)
     axr.text(c+p+n+1,r,str(tot[r]),va='center',fontsize=6.5)
 axr.axis('off'); fig.text(0.915,0.665,'threats listed',fontsize=6.4,ha='left',va='bottom')
-h=[Patch(fc=BLUE,label='named, matches a catalogue threat'),Patch(fc='#a9c3ea',label='named, related (narrower or different)'),Patch(fc='#f4f4f1',ec=GRID,label='not named'),Patch(fc=ORANGE,label='listed threat with no catalogue counterpart (right)')]
+h=[Patch(fc=BLUE,label='named, matches a catalog threat'),Patch(fc='#a9c3ea',label='named, related (narrower or different)'),Patch(fc='#f4f4f1',ec=GRID,label='not named'),Patch(fc=ORANGE,label='listed threat with no catalog counterpart (right)')]
 from matplotlib.lines import Line2D
-h.append(Line2D([],[],marker='o',color='none',mfc=ORANGE,mec='white',ms=5,label='catalogue threat named by no model (top)'))
+h.append(Line2D([],[],marker='o',color='none',mfc=ORANGE,mec='white',ms=5,label='catalog threat named by no model (top)'))
 fig.legend(handles=h,loc='lower left',bbox_to_anchor=(0.02,-0.01),ncol=3,frameon=False,fontsize=6.4,handlelength=1.2,handletextpad=0.4,columnspacing=1.5)
 fig.savefig('out/Fig_panel_completeness.pdf'); fig.savefig('out/Fig_panel_completeness.png',dpi=170)
 print((M>0).any(0).sum(),(M==2).any(0).sum(),cnt.tolist())

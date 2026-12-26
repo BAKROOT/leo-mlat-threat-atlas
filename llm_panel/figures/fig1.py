@@ -10,7 +10,7 @@ def arrow(x1,y1,x2,y2,c=MUTE):
 # stage headers
 for x,t in [(9.5,'1  Material'),(33.5,'2  Prompts'),(57,'3  Four vendors'),(84,'4  Outputs')]:
     ax.text(x,34.2,t,fontsize=7.6,fontweight='bold',color=INK,ha='center',va='center')
-box(1,11,17,19.5,'#f4f6fa','#9aa6b8','Extended catalogue','55 threats\n4 layers, 27 assets\n78 atlas sources\n\nauthors\' category, goals,\ntier, evidence and\nscores withheld')
+box(1,11,17,19.5,'#f4f6fa','#9aa6b8','Extended catalog','55 threats\n4 layers, 27 assets\n78 atlas sources\n\nauthors\' category, goals,\ntier, evidence and\nscores withheld')
 box(23,19,21.5,11.5,'#eaf1fb',BLUE,'Prompt A: elicitation','architecture, vocabulary and rubric;\nno threat shown. The model lists the\nthreats it expects.')
 box(23,5,21.5,12.5,'#eaf1fb',BLUE,'Prompts B1 to B4: rating','16 + 12 + 12 + 15 threat cards.\nOne JSON object per prompt: STRIDE-$\\tau$,\ngoals, tier, evidence, PA-DREAD\nscores, validity, issues.')
 ax.text(33.75,2.4,'identical text for every model (hash-checked)\nfresh chat, closed book, no tools, no memory',ha='center',va='center',fontsize=6.2,color=MUTE,linespacing=1.25)
@@ -30,8 +30,7 @@ for i in range(4):
 arrow(67.2,17.5,68.8,17.5)
 ax.text(65.8,31.2,'one reply per\nprompt, 5 each',ha='center',va='bottom',fontsize=6,color=MUTE,linespacing=1.2)
 box(69.3,10,9.6,15,'#f4f4f1','#9aa6b8','Check','220 ratings\nall valid JSON\n0 repairs',fs=6.4)
-for k,(t,b,y) in enumerate([('Agreement','Krippendorff $\\alpha$,\nKendall $W$, repeat',24.5),('Disagreement map','models vs catalogue,\nmodels vs models',15.2),('Completeness','what the models\nlist unprompted',5.9)]):
+for k,(t,b,y) in enumerate([('Agreement','Krippendorff $\\alpha$,\nKendall $W$, repeat',24.5),('Disagreement map','models vs catalog,\nmodels vs models',15.2),('Completeness','what the models\nlist unprompted',5.9)]):
     box(82,y,17,8.4,'#eaf1fb',BLUE,t,b,fs=6.4)
     arrow(79,17.5,81.8,y+4.2)
-for y,t in [(24.5,'Fig. 2'),(15.2,'Fig. 3'),(5.9,'Fig. 4')]: ax.text(98.5,y+7.5,t,fontsize=5.6,color=BLUE,ha='right',va='top')
 fig.savefig('out/Fig_panel_protocol.pdf'); fig.savefig('out/Fig_panel_protocol.png',dpi=170)

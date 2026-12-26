@@ -43,7 +43,7 @@ fig.text(0.012,0.965,'(a) Agreement among the four models',fontsize=8,va='center
 axb=fig.add_axes([0.745,0.565,0.245,0.345])
 rowsb=[('Layer','layer exact match','p'),('STRIDE-$\\tau$ primary','stride_primary exact match','p'),('Tier','tier exact match','p'),('Evidence level','evidence exact match','p'),('Enabler flag','is_enabler exact match','p'),
  ('D within $\\pm1$','D within +-1','p'),('R within $\\pm1$','R within +-1','p'),('E within $\\pm1$','E within +-1','p'),('A within $\\pm1$','A within +-1','p'),('Di strong $\\pm1$','Di_strong within +-1','p'),('Di weak $\\pm1$','Di_weak within +-1','p'),
- ('Band (strong) exact','band_strong exact match','p'),('Spearman $\\rho$, total','S_strong Spearman vs catalogue','r')]
+ ('Band (strong) exact','band_strong exact match','p'),('Spearman $\\rho$, total','S_strong Spearman vs catalog','r')]
 M=np.array([[MV.loc[m,c] for m in MODELS] for _,c,_ in rowsb],float)
 from matplotlib.colors import LinearSegmentedColormap
 cm=LinearSegmentedColormap.from_list('b',['#f3f6fb','#2a78d6'])
@@ -57,7 +57,7 @@ axb.set_yticks(range(len(rowsb))); axb.set_yticklabels([r[0] for r in rowsb],fon
 for s in axb.spines.values(): s.set_visible(False)
 axb.tick_params(length=0)
 for y in [4.5,10.5]: axb.axhline(y,color='white',lw=2)
-fig.text(0.60,0.965,'(b) Each model against the catalogue (% of 55 threats)',fontsize=8,va='center')
+fig.text(0.60,0.965,'(b) Each model against the catalog (% of 55 threats)',fontsize=8,va='center')
 # (c) retest
 axc=fig.add_axes([0.745,0.14,0.245,0.36])
 jit=np.random.default_rng(3).uniform(-0.13,0.13,size=pts.shape)
