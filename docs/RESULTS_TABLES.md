@@ -29,7 +29,7 @@ Reading: alpha >= 0.800 reliable, 0.667 to 0.800 tentative, below 0.667 not reli
 
 ## 2. Self-preference and leave-one-out checks (scores, interval alpha)
 
-| Dimension | alpha, 4 LLMs | alpha, without Claude | alpha, leave-one-out range | alpha, 4 LLMs + catalogue | W, 4 LLMs |
+| Dimension | alpha, 4 LLMs | alpha, without Claude | alpha, leave-one-out range | alpha, 4 LLMs + catalog | W, 4 LLMs |
 |---|---|---|---|---|---|
 | D (damage) | 0.898 | 0.847 | 0.847 to 0.959 | 0.888 | 0.898 |
 | R (reproducibility) | 0.763 | 0.748 | 0.745 to 0.816 | 0.766 | 0.852 |
@@ -40,9 +40,9 @@ Reading: alpha >= 0.800 reliable, 0.667 to 0.800 tentative, below 0.667 not reli
 | S strong (PA-DREAD total) | 0.701 | 0.698 | 0.645 to 0.751 | 0.687 | 0.740 |
 | S weak | 0.710 | 0.696 | 0.677 to 0.772 | 0.705 | 0.736 |
 
-Models can favour output of their own family, so the panel is also analysed without Claude and with each model left out in turn. The catalogue is added as a fifth rater in the last alpha column.
+Models can favor output of their own family, so the panel is also analyzed without Claude and with each model left out in turn. The catalog is added as a fifth rater in the last alpha column.
 
-## 3. Each model against the catalogue
+## 3. Each model against the catalog
 
 | Measure | Claude Sonnet 5.5 | ChatGPT (GPT-6) | DeepSeek (DeepThink) | Gemini 3.1 Pro |
 |---|---|---|---|---|
@@ -88,7 +88,7 @@ Models can favour output of their own family, so the panel is also analysed with
 | duplicate | 3 |
 | out_of_scope | 2 |
 
-Tags per field (one per threat). `agree`: the models (at least 2/3, or an interquartile range of at most 1 for scores) and the catalogue agree. `panel_vs_catalogue`: the models agree with each other but not with the catalogue. `split`: no consensus among the models.
+Tags per field (one per threat). `agree`: the models (at least 2/3, or an interquartile range of at most 1 for scores) and the catalog agree. `panel_vs_catalogue`: the models agree with each other but not with the catalog. `split`: no consensus among the models.
 
 | Field | agree | panel_vs_catalogue | split |
 |---|---|---|---|
@@ -120,17 +120,17 @@ Total scored fields: 708: agree 588, panel_vs_catalogue 41, split 79.
 | T1.03 | False position from the true location | 18 | 15 | 17 | 15 | 18 | 3 |
 | T1.04 | 1090 MHz jamming | 18 | 15 | 15 | 15 | 16 | 3 |
 
-Total score S (strong pass) by model and in the catalogue; empty where a model treated the record as an enabler.
+Total score S (strong pass) by model and in the catalog; empty where a model treated the record as an enabler.
 
 ## 7. Completeness: what the models listed unprompted (Prompt A)
 
-| Model | matches a catalogue threat | no counterpart | related | listed | catalogue threats named (of 55) |
+| Model | matches a catalog threat | no counterpart | related | listed | catalog threats named (of 55) |
 |---|---|---|---|---|---|
 | Claude Sonnet 5.5 | 35 | 4 | 6 | 45 | 37 |
 | ChatGPT (GPT-6) | 31 | 5 | 6 | 42 | 34 |
 | DeepSeek (DeepThink) | 26 | 0 | 0 | 26 | 24 |
 | Gemini 3.1 Pro | 22 | 2 | 6 | 30 | 25 |
 
-All models together listed 143 threats: 114 match a catalogue threat, 18 are related and 11 have no counterpart. 46 of 55 catalogue threats are named by at least one model, 39 by two or more, 23 by three or more and 12 by all four. Named by none: T1.06, T1.07, T1.12, T2.09, T2.10, T3.10, T3.11, T4.03, T4.05.
+All models together listed 143 threats: 114 match a catalog threat, 18 are related and 11 have no counterpart. 46 of 55 catalog threats are named by at least one model, 39 by two or more, 23 by three or more and 12 by all four. Named by none: T1.06, T1.07, T1.12, T2.09, T2.10, T3.10, T3.11, T4.03, T4.05.
 
-The mapping of the 143 listed threats to the catalogue is a single-analyst judgement (`llm_panel/completeness/elicitation_mapping_manual.csv`) and has not been checked by a second coder.
+The mapping of the 143 listed threats to the catalog is a single-analyst judgment (`llm_panel/completeness/elicitation_mapping_manual.csv`) and has not been checked by a second coder.

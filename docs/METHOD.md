@@ -1,13 +1,13 @@
 # Method in one page
 
 The full method is in the paper (Sections 3 and 4). This page gives the vocabulary that the data files use.
-Authoritative definitions are in the sheet *Legends* of the catalogue workbook.
+Authoritative definitions are in the sheet *Legends* of the catalog workbook.
 
 ## How the three techniques fit together
 
 PASTA is used as it is: its seven stages are the process. Two of the techniques it draws on are extended, once each, and nothing in PASTA is replaced.
 **STRIDE-tau** extends STRIDE with a seventh category, temporal integrity. **Propagation-aware DREAD (PA-DREAD)** adapts DREAD: the five dimensions and the 1 to 5 scale are kept,
-each dimension is read from a named artefact of an earlier stage, and Discoverability is *detection depth* (the first layer whose check flags the effect, 5 meaning that none does)
+each dimension is read from a named artifact of an earlier stage, and Discoverability is *detection depth* (the first layer whose check flags the effect, 5 meaning that none does)
 rather than how easily an attacker finds the weakness. The paper's Sections 3 and 4 give the reasons.
 
 ## System and layers
@@ -22,9 +22,9 @@ cross-check compares it with the broadcast position; the result goes to air traf
 | L1 physical and infrastructure | aircraft emission, RF front end, payload processor, onboard clocks, GNSS, satellite bus, ground-station antennas | A1.1 to A1.7 |
 | L2 data and communication | observable reports, inter-satellite links, downlink and backhaul, PTP time transfer, telecommands | A2.1 to A2.5 |
 | L3 service and processing | association, ephemeris and clock database, solver and tracker, integrity monitor, cross-check, ASTERIX encoder, hosting platform | A3.1 to A3.7 |
-| L4 governance and integration | synchronisation policy, orbit determination, key management, configuration and update management, data feed to ATM, the ATM system, personnel and suppliers, mission operations | A4.1 to A4.8 |
+| L4 governance and integration | synchronization policy, orbit determination, key management, configuration and update management, data feed to ATM, the ATM system, personnel and suppliers, mission operations | A4.1 to A4.8 |
 
-27 assets in all. Trust boundaries: **TB0** system perimeter (air interface, delivery to ATM, organisational interface); **TB1** payload and platform / links;
+27 assets in all. Trust boundaries: **TB0** system perimeter (air interface, delivery to ATM, organizational interface); **TB1** payload and platform / links;
 **TB2** links / Central Processing Station; **TB3** processing / governance. Five timing assets cut across all layers.
 
 ## STRIDE-tau
@@ -38,8 +38,8 @@ if it would, the threat is tau (the effect enters before any report exists). Def
 
 * **Goals** (one threat may serve several): *Displacement* (a real aircraft shown at a wrong position with a nominal integrity annotation), *Denial*, *Deception*
   (a fabricated target or a wrong integrity verdict), *Disclosure* (keys, configuration, ephemerides or traffic revealed).
-* **Adversary classes** AC1 to AC7 (deceptive or deceived aircraft, RF-local emitter, synchronised multi-emitter, timing adversary, link adversary,
-  ground-segment intruder, insider or supplier) and **tiers**: T1p / T1c (individual with commercial SDRs, public tools or custom software), T2 (organised group),
+* **Adversary classes** AC1 to AC7 (deceptive or deceived aircraft, RF-local emitter, synchronized multi-emitter, timing adversary, link adversary,
+  ground-segment intruder, insider or supplier) and **tiers**: T1p / T1c (individual with commercial SDRs, public tools or custom software), T2 (organized group),
   T3 (state-level actor), T3x (T3 with an insider, or two classes).
 * **Evidence** per threat is the highest level among the atlas sources bound to it: E3 observed in operation, E2 demonstrated on real hardware, E1 simulated or proof of
   concept, E0 theoretical or survey, **P** postulated (no published mechanism; retained, not discarded). *Analogue only*: the evidence comes from another system; R is reduced by one level.
@@ -54,7 +54,7 @@ The detection level of the integrity monitor is not published; assumptions W1 to
 
 ## PA-DREAD
 
-Propagation-aware DREAD adapts DREAD (Discoverability is read as detection depth, the reverse of the classic reading) and keeps the five DREAD dimensions, each scored 1 to 5 with 5 the riskier end, and reads each from a named artefact of an earlier stage:
+Propagation-aware DREAD adapts DREAD (Discoverability is read as detection depth, the reverse of the classic reading) and keeps the five DREAD dimensions, each scored 1 to 5 with 5 the riskier end, and reads each from a named artifact of an earlier stage:
 
 | Dimension | Read from | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|---|

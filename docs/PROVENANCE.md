@@ -29,16 +29,16 @@ For the small-part session, B1a run1 and run2 differ in whether the attack-vecto
 * For the ChatGPT runs of 29 Oct 2026 each prompt's SHA-256 was computed from the composer text and compared with the file before sending, and each reply's SHA-256 was compared with the saved file. In two runs (B3, B4) the browser link dropped after sending and the reply was read afterwards from the same chat, unchanged.
 * The analysis reproduces from the stored files: `make panel` rebuilds `llm_panel/results/` exactly (220 ratings, 0 differences); `tools/make_prompts_round1.py` rebuilds all prompts byte for byte.
 * The shared blocks (purpose, system description, layers, asset register, trust boundaries, channels, assumptions, definitions, rubric) are word for word identical in every prompt file. Threat ids and counts in every B prompt match `manifest.json`.
-  No catalogue category, goal, tier, evidence level, reach, score or band appears in a card.
+  No catalog category, goal, tier, evidence level, reach, score or band appears in a card.
 
-## Validation of the catalogue
+## Validation of the catalog
 
-1. **LLM panel (blind).** Four models from four vendors rated all 55 threats without seeing the catalogue's own classification or scores, and listed threats from the architecture alone (the runs above).
-2. **Check by the co-authors.** The co-authors read the paper and checked all 55 threats (December 2026). No score, rating or count of the catalogue changed.
+1. **LLM panel (blind).** Four models from four vendors rated all 55 threats without seeing the catalog's own classification or scores, and listed threats from the architecture alone (the runs above).
+2. **Check by the co-authors.** The co-authors read the paper and checked all 55 threats (December 2026). No score, rating or count of the catalog changed.
 3. **Verification of scores and algorithms.** `make check` recomputes every count the paper states and every PA-DREAD score (388 checks); `make panel` recomputes the panel statistics from the stored replies.
 
-The mapping of the 143 listed threats to the catalogue (completeness) is single-coded and has not been checked by a second coder. The panel statistics are reported for the four models and for the model sets with one model left out, so that no single vendor drives a result.
+The mapping of the 143 listed threats to the catalog (completeness) is single-coded and has not been checked by a second coder. The panel statistics are reported for the four models and for the model sets with one model left out, so that no single vendor drives a result.
 
 ## Dates
 
-Catalogue built 20 Oct 2026 and extended with CVE and propagation columns on 29 Oct 2026; release v1.3 of the catalogue and release of the atlas 30 Oct 2026; final catalogue v1.7 (same scores) 3 Nov 2026; atlas merged into the catalogue workbook (v1.8, no value changed) 5 Nov 2026; panel runs 25 and 29 Oct 2026; analysis, figures and this repository 30 Oct 2026. Links in the atlas were verified on 13 Oct 2026.
+Catalog built 20 Oct 2026 and extended with CVE and propagation columns on 29 Oct 2026; release v1.3 of the catalog and release of the atlas 30 Oct 2026; final catalog v1.7 (same scores) 3 Nov 2026; atlas merged into the catalog workbook (v1.8, no value changed) 5 Nov 2026; panel runs 25 and 29 Oct 2026; analysis, figures and this repository 30 Oct 2026. Links in the atlas were verified on 13 Oct 2026.

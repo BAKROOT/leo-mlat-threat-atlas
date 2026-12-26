@@ -1,28 +1,28 @@
 # Panel protocol
 
-How the language-model review was designed, run and analysed. Paper section: 4.10. Companion: [PROVENANCE.md](PROVENANCE.md) records what was actually done with which model.
+How the language-model review was designed, run and analyzed. Paper section: 4.10. Companion: [PROVENANCE.md](PROVENANCE.md) records what was actually done with which model.
 
 ## 1. Purpose and position
 
-The catalogue and its scores are the authors' own derivation. The panel was the first stage of validation, before the co-authors checked all 55 threats (December 2026). It has three jobs:
+The catalog and its scores are the authors' own derivation. The panel was the first stage of validation, before the co-authors checked all 55 threats (December 2026). It has three jobs:
 
 1. **Reproducibility**: can the classification and the scores be reproduced by readers who did not write them?
-2. **Disagreement**: on which records and fields do readers disagree with each other or with the catalogue?
-3. **Completeness**: which threats do models expect before they see any threat of the catalogue?
+2. **Disagreement**: on which records and fields do readers disagree with each other or with the catalog?
+3. **Completeness**: which threats do models expect before they see any threat of the catalog?
 
 It is **not expert validation**. The models share much of their training material, none is accountable for its answers, and agreement shows that a derivation can be reproduced, not that it is right.
-The catalogue was not changed in response to the panel, so the version reviewed is the version reported.
+The catalog was not changed in response to the panel, so the version reviewed is the version reported.
 
 ## 2. Material
 
-* Catalogue: 55 threats (`data/catalogue`). The answer key is the catalogue workbook itself; it was never shown to a model.
+* Catalog: 55 threats (`data/catalogue`). The answer key is the catalog workbook itself; it was never shown to a model.
 * **Prompt A** (`prompts/A_elicitation.txt`, about 3,000 tokens): purpose and scope, system description, layers, 27-asset register, trust boundaries, transfer channels, assumptions W1 to W4,
   STRIDE-tau, goal, adversary-class, tier and evidence definitions, the PA-DREAD rubric and the JSON schema. **No threat is shown.** The model lists the threats it expects.
 * **Prompts B1 to B4** (`prompts/B1_L1.txt` ... `B4_L4.txt`, about 5,000 to 7,500 tokens): the same blocks plus the threat cards of one layer (16, 12, 12, 15). Each card has the
   mechanism, the attack vector, the assets and the cited atlas sources. The category, goals, adversary class, tier, evidence level, reach, scores, bands and enabler flags are withheld, and the
   cards were scrubbed of hints (adversary-class codes, the words *enabler*, *tau* and *precondition*).
 * Every prompt opens with a defensive-purpose statement and asks for classification and rating only: no attack parameters, procedures, code or tooling.
-* `tools/make_prompts_round1.py` regenerates all prompts byte for byte from the catalogue workbook; `prompts/SHA256SUMS.txt` lists their hashes.
+* `tools/make_prompts_round1.py` regenerates all prompts byte for byte from the catalog workbook and the wording kept in `prompts/wording_as_sent.json` (the models saw British spelling); `prompts/SHA256SUMS.txt` lists their hashes.
 
 ## 3. Conditions for every model
 
@@ -52,12 +52,12 @@ Checks every file against the schema (vocabulary, ranges, every expected id exac
 * **Krippendorff's alpha** (`tools/agreement.py`): nominal for categories and goal flags, ordinal for tier and evidence level, interval for scores; missing ratings (enablers have no D) are handled;
   95% percentile bootstrap over threats (1000 resamples, seed 7). Limits: 0.800 and above reliable, 0.667 to 0.800 tentative, below not reliable (Krippendorff).
 * **Kendall's W** on the rankings of the threats, with tie correction, for the scores; it ignores differences in level, which alpha counts as disagreement.
-* Three rater sets: the four models; the three without Claude (a vendor-effect check, because models tend to favour output of their own family); the four models plus the catalogue as a fifth rater. Leave-one-out for every model.
-* **Model against catalogue**: exact match for categories, within one point for scores, mean absolute error, goal-set Jaccard, Spearman's rho of S, band match, overlap of the top 10.
-* **Consensus tags** per threat and field: `agree` (at least 2/3 of the models, or an interquartile range of at most 1 for a score, and the catalogue agree), `panel_vs_catalogue` (the models agree with each other, not with the catalogue),
+* Three rater sets: the four models; the three without Claude (a vendor-effect check, because models tend to favor output of their own family); the four models plus the catalog as a fifth rater. Leave-one-out for every model.
+* **Model against catalog**: exact match for categories, within one point for scores, mean absolute error, goal-set Jaccard, Spearman's rho of S, band match, overlap of the top 10.
+* **Consensus tags** per threat and field: `agree` (at least 2/3 of the models, or an interquartile range of at most 1 for a score, and the catalog agree), `panel_vs_catalogue` (the models agree with each other, not with the catalog),
   `split` (no consensus). **Contested threats**: band differs between models with a spread of S of 4 or more, or a rank spread of one half or more, or an impact spread of 4 or more, or a likelihood spread of 5 or more.
 * **Test-retest** (`tools/retest.py`): one prompt twice in two fresh chats.
-* **Completeness**: each of the 143 threats listed in Prompt A is mapped to a catalogue threat as *C* (matches), *P* (related: narrower or different) or *N* (no counterpart). This mapping is a human-style judgement, made by one analyst;
+* **Completeness**: each of the 143 threats listed in Prompt A is mapped to a catalog threat as *C* (matches), *P* (related: narrower or different) or *N* (no counterpart). This mapping is a human-style judgment, made by one analyst;
   `Elicit_coverage_heur` in `results/Panel_Review.xlsx` is a word-and-asset-overlap heuristic that only suggests candidates.
 
 ## 7. Repeat it
