@@ -6,8 +6,9 @@ Status: **not yet performed.** This folder holds the materials so that the study
 
 * Raters: at least two independent experts in each of satellite security, GNSS and timing, ADS-B and multilateration, and cyber-physical security (8 or more in all). None took part in the derivation.
 * Sample: 20 threats, stratified at random by `sample_threats.py` (seed 20261112): at least four per layer, and every STRIDE-tau primary category, every evidence level and every adversary class at least once. The sample is fixed and published before any rating is collected (`sample.csv`).
-* Material: the same blind prompt cards as the models (`llm_panel/prompts/`) and the same rubric (sheet *Rubric*), one card per threat and rater, without discussion between raters and without access to the catalogue's own values.
-* Fields rated (`rating_form_template.csv`): STRIDE-tau primary and secondary, evidence level, adversary class, tier, the PA-DREAD dimensions D, R, E, A and Di (strong and weak pass), and a 1 to 5 confidence.
+* Material: `Expert_rating_form.xlsx`, one workbook per rater, built by `make_form.py` from the blind cards of the models (`cards/`): the same threat records and the same rubric, laid out for people. The catalogue's own values are not in it. Raters do not discuss the threats with each other.
+* Partial forms: a rater with little time may rate only the layers closest to their field. Missing ratings are allowed by Krippendorff's alpha; the number of ratings per threat is reported.
+* Fields rated (`rating_form_template.csv`): STRIDE-tau primary and secondary, evidence level, adversary class, tier, the PA-DREAD dimensions D, R, E, A and Di (strong and weak pass), a 1 to 5 confidence, and whether the threat is valid, a duplicate, not a threat or out of scope.
 * The catalogue is **not changed** before the ratings are collected.
 
 ## Analysis
@@ -20,6 +21,7 @@ Status: **not yet performed.** This folder holds the materials so that the study
 
 ```
 python validation/sample_threats.py                       # writes validation/sample.csv
+python validation/make_form.py                            # writes validation/Expert_rating_form.xlsx
 python validation/krippendorff_alpha.py ratings_long.csv nominal 2000 1
 python validation/krippendorff_alpha.py ratings_long.csv ordinal 2000 1
 ```
@@ -28,4 +30,4 @@ python validation/krippendorff_alpha.py ratings_long.csv ordinal 2000 1
 
 ## Expert instructions (short)
 
-Read the threat card and rate each field from the rubric alone. Where the card does not allow a rating, leave the field empty and say why in the comment. Do not look up the catalogue or the paper, and do not discuss the cards with the other raters before submitting.
+Read the threat and rate each field from the scales alone. Where the text does not allow a rating, leave the field empty and say why in the comment. Do not look up the catalogue or the paper, and do not discuss the cards with the other raters before submitting.

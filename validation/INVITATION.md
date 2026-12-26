@@ -1,24 +1,28 @@
 # Invitation to raters (template)
 
-Subject: Invitation to rate 20 threats for a study of space-based multilateration security (about 2 hours)
+Send this first, without an attachment. The form follows after a yes. The paper, this repository and the Zenodo record are
+shared only after the form has come back, because they show our own ratings.
 
-Dear Dr <name>,
+Subject: Request for your expert opinion: security of space-based aircraft surveillance
 
-We are preparing a journal paper on the security of GNSS-independent multilateration from low Earth orbit (the
-SATERA reference design) and would value your independent judgement as an expert in <field>.
+Dear Professor <surname>,
 
-The task: for 20 threat descriptions, choose a STRIDE category, an evidence level and an adversary class, and rate five
-dimensions on 1 to 5 scales with written anchors. You work alone, from the cards and the rubric in the attached pack,
-without seeing our own ratings. It takes about two hours and can be done in one or two sittings within
-<three weeks>.
+I am a PhD student in cybersecurity at CISUC, University of Coimbra, supervised by Prof. Naghmeh Ivaki and Prof. Tiago Cruz.
+We are preparing a journal paper on the security of satellite-based multilateration, which locates aircraft without relying
+on GNSS.
 
-Your ratings are used only to measure agreement (Krippendorff's alpha) between experts and with the catalogue. They
-are reported in aggregate; with your permission we acknowledge you by name. The pack contains the cards, the rubric,
-the rating form and a one-page description of the architecture. The material is high level and contains no attack
-procedures.
+I am writing to you because of your work on <topic or paper>. We would value an independent opinion on our threat model from
+someone outside our group.
 
-If you are able to take part, please reply by <date>.
+The task is to rate 20 short threat descriptions in one Excel form, mostly from drop-down lists. It takes about two hours. If
+that is too much, rating only the part closest to your field (4 to 6 threats) would already help us.
 
-With thanks and kind regards,
-Bilal Ahmad Kamal, Tiago Cruz, Naghmeh Ivaki
-CISUC, Department of Informatics Engineering, University of Coimbra
+The material is high level and contains no attack procedures. Results are reported only in aggregate, and we would thank you
+by name only with your permission.
+
+If you are willing, please reply by <date> and I will send you the form. If you are not available, I would be grateful if you
+could suggest a colleague.
+
+Kind regards,
+Bilal Ahmad Kamal
+PhD student, CISUC, University of Coimbra
