@@ -1,5 +1,5 @@
 Group,Statistic,Workbook,Paper,Check,Paper location
-Size,Threats in the catalogue,55,55,OK,Sec. 4.6
+Size,Threats in the catalog,55,55,OK,Sec. 4.6
 Size,Threats at L1,16,16,OK,Sec. 4.6
 Size,Threats at L2,12,12,OK,Sec. 4.6
 Size,Threats at L3,12,12,OK,Sec. 4.6
@@ -71,12 +71,12 @@ Reach,L1 threats with rho_root = 3,16,16,OK,Sec. 5.3
 Reach,L3 threats with rho_root = 1,12,12,OK,Sec. 5.3
 Reach,L2 threats with rho_root = 4,4,4,OK,Sec. 5.3
 Reach,L4 threats with rho_root = 6,4,4,OK,Sec. 5.3
-Boundaries,Threats at or crossing TB0,16,16,OK,Sec. 3.3
-Boundaries,Threats at or crossing TB1,10,10,OK,Sec. 3.3
-Boundaries,Threats at or crossing TB2,11,11,OK,Sec. 3.3
-Boundaries,Threats at or crossing TB3,14,14,OK,Sec. 3.3
+Boundaries,Threats at or crossing TB0,16,16,OK,Supplement
+Boundaries,Threats at or crossing TB1,10,10,OK,Supplement
+Boundaries,Threats at or crossing TB2,11,11,OK,Supplement
+Boundaries,Threats at or crossing TB3,14,14,OK,Supplement
 Assets,Assets with at least one threat,27,27,OK,Sec. 4.6
-Assets,Asset rows whose threat count differs from the paper,0,0,OK,Sec. 3.2 and supplement
+Assets,Asset rows whose threat count differs from the paper,0,0,OK,Sec. 3.1.2 and supplement
 Routes,"Route ""Clock"": threats",5,5,OK,"Supplement, routes table"
 Routes,"Route ""Ephemeris"": threats",3,3,OK,"Supplement, routes table"
 Routes,"Route ""Observables"": threats",6,6,OK,"Supplement, routes table"
@@ -105,14 +105,14 @@ Routes,"Route ""Supply chain and insiders"": E2",1,1,OK,"Supplement, routes tabl
 Routes,"Route ""Supply chain and insiders"": E0",1,1,OK,"Supplement, routes table"
 SATERA,Extended threats reached by SC-1..SC-17,44,44,OK,Sec. 4.6 and supplement
 SATERA,SC entries whose total differs from the published total,0,0,OK,Sec. 4.6 and supplement
-Worked,Worked-table cells that differ from Table 4,0,0,OK,Table 4
-CVE,CVEs in the register,57,57,OK,Abstract; Secs. 1.3 and 4.4
+Worked,Worked-table cells that differ from the paper,0,0,OK,Table 4
+CVE,CVEs in the register,57,57,OK,Sec. 4.4 and supplement
 CVE,CVE rows mapped to at least one register asset,57,57,OK,Workbook only (not stated in the paper)
-CVE,CVE rows linked to at least one catalogue threat,57,57,OK,Workbook only (not stated in the paper)
+CVE,CVE rows linked to at least one catalog threat,57,57,OK,Workbook only (not stated in the paper)
 CVE,Assets of the register at L3,7,7,OK,Sec. 3 (27 assets)
 CVE,Threats with at least one related CVE,12,12,OK,Workbook only (mapping in sheet CVE Register; not stated in the paper)
-Mitigations,Mitigation entries defined (sheet Mitigations),25,25,OK,Sec. 1.3 (25 mitigations)
+Mitigations,Mitigation entries defined (sheet Mitigations),25,25,OK,Supplement (25 mitigations)
 Mitigations,Mitigation entries cited by at least one threat,25,25,OK,Workbook only (not stated in the paper)
-Mitigations,Mitigation IDs cited in the Catalogue that are not defined,0,0,OK,Workbook only (not stated in the paper)
+Mitigations,Mitigation IDs cited in the Catalog that are not defined,0,0,OK,Workbook only (not stated in the paper)
 Mitigations,"Threats with no mitigation recorded (postulated: no source, no path)",11,11,OK,Workbook only (not stated in the paper)
 Mitigations,Mitigations whose CVE count differs from the CVE Register,0,0,OK,Workbook only (not stated in the paper)

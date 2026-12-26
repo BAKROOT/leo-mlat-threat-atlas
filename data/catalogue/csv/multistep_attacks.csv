@@ -1,5 +1,5 @@
-#,Multi-step attack,Type,Steps (as stated in the source),Layers,Catalogue threats it supports,Source and verified link,Caveat
-MS1,Synchronised multi-transmitter spoofing of multilateration,Attack demonstrated,"1. Time-synchronised SDR transmitters send forged ADS-B
+#,Multi-step attack,Type,Steps (as stated in the source),Layers,Catalog threats it supports,Source and verified link,Caveat
+MS1,Synchronized multi-transmitter spoofing of multilateration,Attack demonstrated,"1. Time-synchronized SDR transmitters send forged ADS-B
 2. Timing errors look like one genuine emitter, so TDOA checks pass
 3. Ghost aircraft is located within 5 s
 4. A real track is diverted by 15 degrees and its verification flag removed",L1 > L3,"T1.05, T1.06, T3.07","Moser et al. (2016)
@@ -13,7 +13,7 @@ https://doi.org/10.1145/3558482.3590190
 Salkield et al. (2023)
 https://www.ndss-symposium.org/wp-content/uploads/2023/06/spacesec2023-231879-paper.pdf",Not an MLAT payload. Second result used a lab replica.
 MS3,Time-protocol attack shifts client clocks,Attack demonstrated / theory,"1. On-path or off-path attacker acts on the NTP/PTP exchange
-2. Client time is shifted or synchronisation denied
+2. Client time is shifted or synchronization denied
 3. Delay attacks work even with cryptographic protection",L2 > L4,"T2.06, T2.07, T4.01","Malhotra, Cohen, Brakke & Goldberg (2016)
 https://www.ndss-symposium.org/wp-content/uploads/2017/09/attacking-network-time-protocol.pdf
 Ullmann & Vögeler (2009)
@@ -68,7 +68,7 @@ MS13,Ghost aircraft and jamming against real ADS-B receivers,Attack demonstrated
 https://www.eurecom.fr/publication/3788
 Schäfer, Lenders & Martinovic (2013)
 https://doi.org/10.1007/978-3-642-38980-1_16","Ground receivers, not the LEO payload. Atlas note: would reach L3 association if not filtered. Costin is a talk (not peer-reviewed)."
-MS14,Satellite takeover through firmware flaws and unprotected telecommand,Attack demonstrated (emulated),"1. Firmware of three real satellites is analysed
+MS14,Satellite takeover through firmware flaws and unprotected telecommand,Attack demonstrated (emulated),"1. Firmware of three real satellites is analyzed
 2. Exploitable on-board firmware flaws are found
 3. Telecommand is left unprotected, so the flaws can be reached
 4. Takeover of the satellite is shown on emulated systems",L2 > L1,"T1.12, T1.13, T1.14, T2.11","Willbold et al. (2023)
@@ -83,7 +83,7 @@ MS16,Link flooding that exploits the predictable LEO topology,Simulation,"1. The
 https://www.usenix.org/conference/atc21/presentation/giuliari",Simulation only (E1). Sources #16 and #21 of the atlas give platforms to repeat such experiments; they add no attack.
 MS17,"GNSS receiver capture, then defeat of navigation-message authentication",Attack demonstrated (test receiver),"1. A portable spoofer tracks the live GNSS signals
 2. It smoothly captures the target receiver; simple consistency checks fail to detect it (2008)
-3. If the receiver uses OSNMA, manipulating its time synchronisation lets the spoofed signals through (2025)",L1,T1.11,"Humphreys et al. (2008)
+3. If the receiver uses OSNMA, manipulating its time synchronization lets the spoofed signals through (2025)",L1,T1.11,"Humphreys et al. (2008)
 https://www.ion.org/publications/abstract.cfm?articleID=8132
 Wang et al. (2025)
 https://arxiv.org/abs/2501.09246","Two results 17 years apart, not one run. Wang 2025 is a preprint (controlled setting, commercial receiver and SDRs). Atlas note: threatens any GNSS-disciplined clock in the sync chain."
@@ -92,7 +92,7 @@ MS18,GNSS spoofing of aircraft seen in space-based ADS-B data,Real incidents,"1.
 https://aireon.com/wp-content/uploads/2026/04/White-Paper-GNSS-Spoofing-Detection-in-Aviation-1.0-1-1.pdf",Industry white paper (E3). At the 13 Oct 2026 check the page could not be fetched; only its title matched.
 MS19,GNSS spoofing displaces vessel positions in AIS,Real incidents (maritime analogue),"1. GNSS spoofing displaces the positions vessels report
 2. 9,883 suspected instances affecting 1,311 vessels since February 2016 are found in public AIS data and with an ISS-mounted sensor",analogue,T1.03,"C4ADS (2019)
-https://c4ads.org/reports/above-us-only-stars/",Not bound to a catalogue threat in the atlas; listed under T1.03 as the closest threat because AIS plays the role of ADS-B.
+https://c4ads.org/reports/above-us-only-stars/",Not bound to a catalog threat in the atlas; listed under T1.03 as the closest threat because AIS plays the role of ADS-B.
 MS20,Overshadowing of ILS guidance signals,Attack demonstrated (lab),"1. Spoofed ILS signals are sent from COTS SDRs
 2. They control aviation-grade receivers in real time
 3. Simulated autoland runs end with offset touchdowns",L1,T1.07,"Sathaye, Schepers, Ranganathan & Noubir (2019)
