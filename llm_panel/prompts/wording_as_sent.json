@@ -1,0 +1,390 @@
+{
+ "note": "Wording of the threat cards and of the asset table as shown to the models (British spelling, workbook of releases up to 2.3.0). The workbook now uses American spelling; nothing else differs.",
+ "threats": {
+  "T1.01": {
+   "title": "Forged ADS-B injection",
+   "desc": "An emitter in the footprint broadcasts fabricated 1090ES messages for a non-existent or misidentified aircraft; the self-report carries no authentication, so reception in orbit adds no protection.",
+   "vector": "Crafted 1090 MHz transmissions from a ground or airborne emitter"
+  },
+  "T1.02": {
+   "title": "Replay of recorded ADS-B",
+   "desc": "Genuine messages are captured and rebroadcast later or elsewhere, so that a stale or displaced position is received as current.",
+   "vector": "Capture-and-rebroadcast with a software-defined radio"
+  },
+  "T1.03": {
+   "title": "False position from the true location",
+   "desc": "A deceptive or deceived aircraft (AC1) broadcasts a wrong position from its real location. Arrival times stay true, so only the E-MLAT/ADS-B cross-check can expose it; a chain that masks the discrepancy defeats the purpose of the architecture.",
+   "vector": "Modified avionics or transponder input; no external emitter needed"
+  },
+  "T1.04": {
+   "title": "1090 MHz jamming",
+   "desc": "In-band interference raises the noise floor at the payload so that valid emissions in the footprint are not decoded.",
+   "vector": "Wide- or narrow-band RF interference in the footprint"
+  },
+  "T1.05": {
+   "title": "Synchronised multi-emitter ghost target",
+   "desc": "Several time-synchronised emitters in the footprint transmit so that arrival-time differences at the satellites match a false position (AC3). Whether the payload's angular resolution separates the emitters depends on pass geometry.",
+   "vector": "Time-synchronised transmitters at several sites"
+  },
+  "T1.06": {
+   "title": "Multi-emitter takeover of a real track",
+   "desc": "Synchronised emitters overwrite or shadow the emission of a real aircraft so that its multilaterated position follows the attacker's, producing displacement of a genuine track.",
+   "vector": "Overshadowing a genuine emission with synchronised transmitters"
+  },
+  "T1.07": {
+   "title": "Selective suppression of emissions",
+   "desc": "Targeted overshadowing or nulling removes the emissions of chosen aircraft or beams from reception while other traffic is unaffected.",
+   "vector": "Directional or time-gated interference against selected targets"
+  },
+  "T1.08": {
+   "title": "Message flooding of the payload",
+   "desc": "Large volumes of valid-looking or garbled 1090 MHz squitters saturate the receive and decode chain, so genuine messages are lost.",
+   "vector": "High-rate message generation by one or more emitters"
+  },
+  "T1.09": {
+   "title": "Biased observables at reception",
+   "desc": "Interference or crafted signal structure shifts the measured TOA, FOA or AOA of a genuine emission at the payload, so the observable is biased before it is stamped.",
+   "vector": "Crafted RF injection, frequency offset, multipath or array spoofing"
+  },
+  "T1.10": {
+   "title": "GNSS jamming of the onboard timing receiver",
+   "desc": "Ground-based interference denies the GNSS input that disciplines the onboard clock, forcing holdover and degrading time quality. The primary effect is loss of an input; any drift is a secondary tau effect.",
+   "vector": "Ground jammer pointed at the satellite's GNSS receiver"
+  },
+  "T1.11": {
+   "title": "GNSS spoofing of the onboard clock",
+   "desc": "Counterfeit GNSS signals pull the GNSS-disciplined onboard clock, biasing every observable it stamps. Every report stays authentic and wrong; a covert 100 ns step is the hardest case.",
+   "vector": "Counterfeit GNSS signals with a tracking, directional transmitter"
+  },
+  "T1.12": {
+   "title": "Weakly authenticated telecommand acceptance",
+   "desc": "The satellite accepts commands that lack effective link-layer authentication or replay protection, allowing unauthorised commanding of the bus and payload. Hosted-asset edges A1.6 to A1.4 and A1.5 are an inferred reading (S1).",
+   "vector": "Command uplink without effective authentication"
+  },
+  "T1.13": {
+   "title": "Flight-software memory-safety defect exploitation",
+   "desc": "A defect in flight or bus software is exploited to gain control of the bus, the payload processor or the clock.",
+   "vector": "Exploitable software defect reachable from the command path"
+  },
+  "T1.14": {
+   "title": "Firmware compromise or secure-boot bypass",
+   "desc": "Payload or bus firmware is altered, or its boot chain bypassed, giving persistent control or latent behaviour.",
+   "vector": "Fault injection or an unauthenticated update path"
+  },
+  "T1.15": {
+   "title": "Ground-station terminal compromise",
+   "desc": "Remote compromise of ground-station modems or terminals (default credentials, exposed management) is used to disrupt reception or the command link.",
+   "vector": "Internet-exposed management interfaces and hard-coded credentials"
+  },
+  "T1.16": {
+   "title": "Ground-station reception denial",
+   "desc": "RF interference or overload of the ground-station antennas and modems blocks the downlink or the telecommand path.",
+   "vector": "RF interference or resource exhaustion at the ground station"
+  },
+  "T2.01": {
+   "title": "Modified TOA/FOA/AOA values in reports",
+   "desc": "Observable fields of reports in transit are altered, biasing the multilateration input while each message stays well-formed. Specific to multilateration. Under W4 nothing at L2 detects it.",
+   "vector": "Alteration of report fields on the relay path"
+  },
+  "T2.02": {
+   "title": "Spoofed or impersonated node reports",
+   "desc": "A forged or impersonated relay node injects fabricated observable reports that the CPS fuses as genuine.",
+   "vector": "Node impersonation on the relay or downlink"
+  },
+  "T2.03": {
+   "title": "Delayed or modified reports",
+   "desc": "Reports are held back, reordered or delayed selectively, distorting the time-difference solution while each message remains valid.",
+   "vector": "Selective delay or modification on the relay path"
+  },
+  "T2.04": {
+   "title": "Geometry-targeted dropping of reports",
+   "desc": "Selective loss of reports from the best-placed satellites raises HDOP and magnifies any other error without a visible outage. Specific to multilateration. An enabler: it opens the stealth window.",
+   "vector": "Congestion or selective packet dropping on chosen links"
+  },
+  "T2.05": {
+   "title": "Inter-satellite-link denial",
+   "desc": "Disruption of ISL terminals or crosslinks cuts relay paths so that fewer reports reach the ground. No published mechanism against the crosslink terminals of an MLAT constellation.",
+   "vector": "Link disruption at ISL terminals"
+  },
+  "T2.06": {
+   "title": "Asymmetric delay of PTP exchanges",
+   "desc": "Delaying PTP messages in one direction shifts the computed clock offset although every message stays authentic. The defining tau case: it forges neither a message nor an identity yet violates the integrity of time.",
+   "vector": "One-way delay of PTP messages on the ISL"
+  },
+  "T2.07": {
+   "title": "Forged PTP messages",
+   "desc": "Fabricated or replayed PTP messages set an onboard clock to a wrong offset. Defeated by authenticating the exchange, so Spoofing is primary and tau secondary.",
+   "vector": "Injection or replay of time-transfer messages"
+  },
+  "T2.08": {
+   "title": "Backhaul and downlink interception",
+   "desc": "Passive reception of downlink or backhaul traffic discloses tracks, identities and system behaviour; disclosure is the precondition of injection (T2.09).",
+   "vector": "Consumer-grade receiving equipment on the downlink"
+  },
+  "T2.09": {
+   "title": "Injection into the downlink or backhaul",
+   "desc": "Attacker data injected or overshadowed into the downlink or backhaul is accepted by ground processing as genuine reports (ghost-target route).",
+   "vector": "Overshadowing a downlink so that the ground accepts attacker data"
+  },
+  "T2.10": {
+   "title": "Telecommand-channel interception",
+   "desc": "Passive capture of command and update traffic discloses the content, formats and timing of the control path.",
+   "vector": "Passive reception of the command channel"
+  },
+  "T2.11": {
+   "title": "Forged telecommands",
+   "desc": "Commands and update packages crafted or replayed toward the satellites are accepted, because keys are disclosed (T4.04) or authentication is weak (T1.12).",
+   "vector": "Crafted or replayed commands on the uplink"
+  },
+  "T2.12": {
+   "title": "Network-device and platform compromise",
+   "desc": "Routers, gateways or terminals on the backhaul and link network are compromised, giving a foothold to alter or drop traffic.",
+   "vector": "Remote exploitation of exposed network devices"
+  },
+  "T3.01": {
+   "title": "Association tampering",
+   "desc": "The association module is altered so that measurements of different transmissions are grouped or split wrongly, creating, merging or losing tracks. No published mechanism (P).",
+   "vector": "Software exploitation of the association logic"
+  },
+  "T3.02": {
+   "title": "Tampering with integrity-test logic",
+   "desc": "The comparison logic of the monitor or cross-check is altered so that tests pass or fail wrongly. No published mechanism (P).",
+   "vector": "Software exploitation of the monitor logic"
+  },
+  "T3.03": {
+   "title": "Corrupted working store (ephemeris and clock state)",
+   "desc": "The ephemeris and clock-state database used by the solver is altered, adding an effect equivalent to a clock bias. A source in the worked displacement application.",
+   "vector": "Write access to the processing-station data store"
+  },
+  "T3.04": {
+   "title": "Post-association observable tampering",
+   "desc": "Observables are modified after association, inside the processing chain, below the reach of transport protection.",
+   "vector": "Process-level access to the solver inputs"
+  },
+  "T3.05": {
+   "title": "Solver and tracker exhaustion",
+   "desc": "Crafted or voluminous input exhausts the solver, tracker or track database so that no solution is produced in time.",
+   "vector": "Resource exhaustion by message flooding or crafted reports"
+  },
+  "T3.06": {
+   "title": "Relaxation of integrity thresholds",
+   "desc": "Detection thresholds are raised so that biases up to the new limit pass the checks, widening the stealth window for every route at once. An enabler with no consequence of its own.",
+   "vector": "Write access to the configuration of the checks"
+  },
+  "T3.07": {
+   "title": "Consistent corruption of both positions",
+   "desc": "The E-MLAT and the broadcast position are corrupted consistently, so the cross-check annotates a false position as verified. Realised by synchronised emitters (AC3).",
+   "vector": "Synchronised emitters reproducing ADS-B and TDOA together"
+  },
+  "T3.08": {
+   "title": "Induced false discrepancy",
+   "desc": "The attacker creates a discrepancy between independent positions so that an honest aircraft is marked suspect, discrediting a genuine target.",
+   "vector": "Perturbing one of two independent positions of an honest aircraft"
+  },
+  "T3.09": {
+   "title": "Encoder and output tampering",
+   "desc": "The ASTERIX encoder or gateway alters the content or the integrity annotation of the reports sent to ATM, downstream of every detection predicate.",
+   "vector": "Software exploitation of the encoder or gateway"
+  },
+  "T3.10": {
+   "title": "Disclosure of flight tracks",
+   "desc": "Unauthorised access to track databases, reports or logs discloses aircraft movements. Enables nothing else in the catalogue.",
+   "vector": "Read access to the processing and delivery stores"
+  },
+  "T3.11": {
+   "title": "Unattributable records",
+   "desc": "Audit trails and logs are altered or suppressed, so tampering cannot be attributed. An enabler of repudiation.",
+   "vector": "Write access to logs and track records"
+  },
+  "T3.12": {
+   "title": "CPS platform compromise",
+   "desc": "Servers, operating system or virtualisation hosting A3.1 to A3.6 are compromised, giving control of every module on the host.",
+   "vector": "Remote exploitation of ground software or its platform"
+  },
+  "T4.01": {
+   "title": "Synchronisation-policy tampering",
+   "desc": "The time scale, PTP policy or conformance thresholds are altered, so clocks are disciplined to a wrong reference or the checks are relaxed.",
+   "vector": "Authorised access to the policy and time-reference service"
+  },
+  "T4.02": {
+   "title": "Falsified ephemerides",
+   "desc": "Orbit-determination products are falsified so that satellite positions assumed by the solver are wrong. Acts like a clock bias in the TDOA model but corrupts position knowledge, not time, so it stays Tampering.",
+   "vector": "Authorised access to orbit-determination products"
+  },
+  "T4.03": {
+   "title": "Stale ephemeris",
+   "desc": "Delivery of ephemeris updates is withheld or delayed, so the solver works on outdated orbit data. Two outcomes: a flagged degradation (denial) or an unflagged bias (displacement).",
+   "vector": "Withholding or delaying orbit-product delivery"
+  },
+  "T4.04": {
+   "title": "Disclosure of link and command keys",
+   "desc": "Keys for telecommand, ISLs and ground links are disclosed. A precondition of forged telecommands (T2.11), key abuse (T4.05) and weak-authentication exploitation (T1.12).",
+   "vector": "Compromise of key storage or distribution"
+  },
+  "T4.05": {
+   "title": "Key-management abuse",
+   "desc": "Keys are issued, replaced or revoked by an adversary with access to the key-management system, enabling impersonation of any node or controller.",
+   "vector": "Authorised access to the key-management system"
+  },
+  "T4.06": {
+   "title": "Malicious configuration or update",
+   "desc": "Parameters, thresholds or firmware baselines are changed through the configuration and update channel, entered through a management network.",
+   "vector": "Misconfigured remote access to the management network"
+  },
+  "T4.07": {
+   "title": "Destructive update or command push",
+   "desc": "Updates or commands pushed through management systems disable or wipe terminals or payloads.",
+   "vector": "Management-network access used to push destructive commands"
+  },
+  "T4.08": {
+   "title": "Verdict and picture tampering",
+   "desc": "Integrity verdicts or the target picture are altered at the delivery stage, downstream of every check.",
+   "vector": "Write access to the delivery stage"
+  },
+  "T4.09": {
+   "title": "Interruption of delivery to ATM",
+   "desc": "The feed to ATM is stopped, delayed or degraded; the controller loses the surveillance picture.",
+   "vector": "Disruption of the delivery interface"
+  },
+  "T4.10": {
+   "title": "Output and interface deception",
+   "desc": "The display or interface presented to the controller is altered to show fabricated or suppressed content, bypassing every check.",
+   "vector": "Access to the controller working position or its interface"
+  },
+  "T4.11": {
+   "title": "Disclosure of ephemerides and coverage",
+   "desc": "Precise orbit, coverage and geometry information is revealed. An enabler: it informs geometry-targeted dropping (T2.04) and the placement of synchronised emitters (T1.05).",
+   "vector": "Read access to coverage and orbit data"
+  },
+  "T4.12": {
+   "title": "Insider misuse of authorised access",
+   "desc": "A person with authorised access alters thresholds, ephemerides, keys or configuration, or reveals them.",
+   "vector": "Authorised access to L3 and L4 assets"
+  },
+  "T4.13": {
+   "title": "Supply-chain compromise",
+   "desc": "Software, firmware or hardware is altered before delivery by a supplier, affecting the assets it administers or provides.",
+   "vector": "Compromise of a supplier before delivery"
+  },
+  "T4.14": {
+   "title": "Unattributable changes",
+   "desc": "Changes to configuration, keys or policy are made without reliable attribution, so a deceptive state persists without an owner.",
+   "vector": "Absence of per-actor audit on policy and key changes"
+  },
+  "T4.15": {
+   "title": "Management-network intrusion",
+   "desc": "Entry through remote access or the management network into the operations centre gives control of the hosted L4 assets.",
+   "vector": "Misconfigured remote-access service on the management network"
+  }
+ },
+ "assets": {
+  "A1.1": [
+   "Aircraft 1090ES transponder",
+   "Emits the signal whose arrival is measured; ADS-B content is an unauthenticated self-report"
+  ],
+  "A1.2": [
+   "GNSS positioning and timing service",
+   "Source of the reported position and one of two inputs that discipline the onboard clocks"
+  ],
+  "A1.3": [
+   "Phased-array antenna and RF front end",
+   "Receives 1090 MHz and forms beams; gives the angle of arrival"
+  ],
+  "A1.4": [
+   "Payload signal processor and extraction firmware",
+   "Decodes each emission, measures TOA, FOA and AOA, stamps them with the onboard clock"
+  ],
+  "A1.5": [
+   "Onboard clock subsystem",
+   "Oscillator, GNSS receiver and disciplining filter; origin of the timing dependency"
+  ],
+  "A1.6": [
+   "Satellite bus and flight software",
+   "Computer, flight software and telecommand receiver; hosts and commands the payload"
+  ],
+  "A1.7": [
+   "Ground-station antennas and modems",
+   "Receive downlinks and transmit telecommands"
+  ],
+  "A2.1": [
+   "Observable reports",
+   "TOA, FOA, AOA, decoded message and clock-quality metadata of one reception"
+  ],
+  "A2.2": [
+   "Inter-satellite link terminals and crosslinks",
+   "Relay reports toward a satellite in view of a ground station"
+  ],
+  "A2.3": [
+   "PTP time-transfer messages",
+   "Carry time between satellites; second input to A1.5"
+  ],
+  "A2.4": [
+   "Downlink channel and ground backhaul network",
+   "Carry reports from orbit to the Central Processing Station"
+  ],
+  "A2.5": [
+   "Telecommands and software-update packages",
+   "Carry commands, configuration and firmware to the satellites"
+  ],
+  "A3.1": [
+   "Measurement-association module",
+   "Groups the receptions of one transmission across satellites"
+  ],
+  "A3.2": [
+   "Ephemeris and clock-state database",
+   "Holds satellite positions, velocities and clock states for the solver"
+  ],
+  "A3.3": [
+   "Localisation solver, EKF/IMM tracker and track database",
+   "Computes each position and maintains the track"
+  ],
+  "A3.4": [
+   "Integrity-monitoring module",
+   "Residual and consistency tests on each solution"
+  ],
+  "A3.5": [
+   "E-MLAT/ADS-B cross-check module",
+   "Compares the independent position with the broadcast one and sets the integrity indicator"
+  ],
+  "A3.6": [
+   "ASTERIX report encoder and gateway",
+   "Encodes CAT020/021 reports with their integrity annotation for ATM"
+  ],
+  "A3.7": [
+   "Central Processing Station computing platform",
+   "Servers, operating system and virtualisation hosting A3.1-A3.6"
+  ],
+  "A4.1": [
+   "Synchronisation policy and time-reference service",
+   "Fixes the time scale, PTP policy and GNSS-PTP conformance thresholds used by A1.5"
+  ],
+  "A4.2": [
+   "Orbit-determination system and ephemeris products",
+   "Produces the satellite ephemerides for A3.2"
+  ],
+  "A4.3": [
+   "Key-management system and credential store",
+   "Holds and distributes keys for telecommand, ISLs and ground links"
+  ],
+  "A4.4": [
+   "Configuration and software-update management system",
+   "Holds filter parameters, integrity thresholds and firmware baselines; issues updates via A2.5"
+  ],
+  "A4.5": [
+   "Surveillance data feed to ATM",
+   "Delivers target reports and integrity annotations to ATM"
+  ],
+  "A4.6": [
+   "ATM surveillance system and controller working position",
+   "Consumes the picture; the place where the consequence of an attack is realised"
+  ],
+  "A4.7": [
+   "Operator personnel and suppliers",
+   "Hold authorised access to L3 and L4 assets"
+  ],
+  "A4.8": [
+   "Mission-operations centre and management network",
+   "Workstations, remote access, management network and audit logs hosting A4.1-A4.4"
+  ]
+ }
+}
